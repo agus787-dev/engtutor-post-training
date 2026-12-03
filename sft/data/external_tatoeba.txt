@@ -1,0 +1,771 @@
+# Tatoeba English-Uzbek sentence pairs (OPUS, CC BY 2.0 FR), filtered by fetch_external.py.
+# Format: 'EN:' English sentence, 'UZ:' Uzbek sentence; pairs separated by a blank line.
+
+EN: What are you doing?
+UZ: Nima qilayapsan?
+
+EN: How much money do you want?
+UZ: Qancha pul xohlaysan?
+
+EN: Your book is on the desk.
+UZ: Kitobingiz stol ustida.
+
+EN: Mind your own business!
+UZ: Ishingizni qiling!
+
+EN: The customer did not come.
+UZ: Xaridor kelmadi.
+
+EN: You like elephants.
+UZ: Senga fillar yoqadi.
+
+EN: There is no rose without a thorn.
+UZ: Go‘l tikansiz bo‘lmaydi.
+
+EN: Here comes the train.
+UZ: Mana poezd kelyapti.
+
+EN: Who do you want to speak to?
+UZ: Kim bilan gaplashmoqchisan?
+
+EN: Where did you come from?
+UZ: Qayerdan kelding?
+
+EN: That's my affair.
+UZ: U mening ishim.
+
+EN: This is your only chance.
+UZ: Bu sening yagona imkoniyating.
+
+EN: I was hungry.
+UZ: Men och edim.
+
+EN: That is mine.
+UZ: U mening.
+
+EN: You are absolutely right.
+UZ: Siz mutlaqo haqsiz.
+
+EN: When do you study?
+UZ: Qachon o‘qiysan?
+
+EN: How many kids do you have?
+UZ: Qancha bolangiz bor?
+
+EN: I decided to be a doctor.
+UZ: Shifokor bo‘lishga qaror qildim.
+
+EN: I was lucky.
+UZ: Men omadli edim.
+
+EN: I went to school yesterday.
+UZ: Men kecha maktabga bordim.
+
+EN: I think she is a good dancer.
+UZ: O‘ylashimcha u yaxshi o‘yinchi
+
+EN: I like reading books.
+UZ: Menga kitob o‘qish yoqadi.
+
+EN: I'll wait for you.
+UZ: Seni kutaman.
+
+EN: Who stole the apple?
+UZ: Olmani kim o‘g‘irladi?
+
+EN: My head aches.
+UZ: Mening boshim og‘riyapti.
+
+EN: He is not a doctor.
+UZ: U doktor emas.
+
+EN: He had a firm belief in his God.
+UZ: U o‘z Xudosiga qattiq iymoni bor
+
+EN: My father painted the mailbox red.
+UZ: Otam pochta qutisini qizilga bo‘yadi.
+
+EN: The post office is the brown building.
+UZ: Pochta qo‘ng‘ir bino.
+
+EN: Did you call me last night?
+UZ: O‘tgan kecha menga telefon qildingmi?
+
+EN: Life's a ruin without you.
+UZ: Sensiz hayot barbod.
+
+EN: What's the matter?
+UZ: Nima bo‘ldi?
+
+EN: Don't wilt away, love.
+UZ: Hazon bo‘lma, muhabbat.
+
+EN: Do you understand me?
+UZ: Siz mening tushunayapsizmi?
+
+EN: Where are my watches?
+UZ: Soatlarim qani?
+
+EN: Where are my clocks?
+UZ: Soatlarim qani?
+
+EN: Where are you going?
+UZ: Qayerga boryapsan?
+
+EN: I'll go on living without you.
+UZ: Sensiz yashayman.
+
+EN: It's you I've come for.
+UZ: Sen uchun keldim.
+
+EN: I fell ill last year.
+UZ: Men bultur kasal bo‘ldim.
+
+EN: How old are you?
+UZ: Yoshingiz nechada?
+
+EN: I don't understand you.
+UZ: Sizni tushunmayman.
+
+EN: I lost my passport!
+UZ: Men pasportimni yo‘qotib qo‘ydim!
+
+EN: I love my wife.
+UZ: Xotinimni sevaman.
+
+EN: I don't want meat.
+UZ: Go‘sht istamayman.
+
+EN: Look into my eyes.
+UZ: Ko‘zlarimning ichiga qara.
+
+EN: The coffee is cold.
+UZ: Kofe sovuq.
+
+EN: The tea is hot.
+UZ: Choy issiq.
+
+EN: This is my book.
+UZ: Bu mening kitobim.
+
+EN: I'm a translator.
+UZ: Men tarjimon.
+
+EN: I do not accept your excuse.
+UZ: Kechirimingizni qabul qilmayman.
+
+EN: There are no roses without thorns.
+UZ: Go‘l tikansiz bo‘lmaydi.
+
+EN: Your house is big.
+UZ: Sening uying katta.
+
+EN: Didn't you see my birds?
+UZ: Siz mening qushlarimni ko‘rmadingizmi?
+
+EN: What do you want from me?
+UZ: Mendan ne istaysan?
+
+EN: What is your surname?
+UZ: Familiyangiz nima?
+
+EN: I'm 24 years old.
+UZ: Yoshim yigirma to‘rtda.
+
+EN: I'm 18 years old.
+UZ: Yoshim o‘n sakkizda.
+
+EN: Ah, the coffee is really hot!
+UZ: Ah, kofe haqiqatdan issiq!
+
+EN: Come on, let us talk about flowers.
+UZ: Kelilar gullar haqida gapalshamiz .
+
+EN: I need a spoon, a fork, and a knife. Thank you.
+UZ: Menga qoshiq, vilka va pichoq kerak. Rahmat.
+
+EN: She kissed him.
+UZ: U uni o‘pdi.
+
+EN: She kissed me, not him.
+UZ: U meni o‘pdi, uni emas.
+
+EN: She knelt beside him.
+UZ: U uning yonida tiz cho‘kdi.
+
+EN: I want to die with Getter Jaani.
+UZ: Getter Jaani ila o‘lmaq istayiram.
+
+EN: There's a rock in my shoe.
+UZ: Tuflimning ichida bir qoya bor.
+
+EN: This is not a cat. This is a dog.
+UZ: Bu mushuk emas. Bu it.
+
+EN: Will you come with me to the concert?
+UZ: Mening bilan konsertga kelasanmi?
+
+EN: I don't have all the facts.
+UZ: Menda hamma faktlar yo‘q.
+
+EN: Greetings, old friend!
+UZ: Salam, eski do‘stim!
+
+EN: That is beautiful.
+UZ: Bu go‘zal.
+
+EN: My dog is fast.
+UZ: Itim o‘zg‘ir.
+
+EN: You are my mother.
+UZ: Sen mening volidamsin.
+
+EN: I don't see a man.
+UZ: Bir odam ko‘rmayman.
+
+EN: The parrot is dead.
+UZ: To‘ti o‘lgan.
+
+EN: It is my dog.
+UZ: U mening itim.
+
+EN: It is mine.
+UZ: U mening.
+
+EN: The day is beautiful.
+UZ: Ro‘z go‘zal.
+
+EN: My name is Tom.
+UZ: Mening ismim Tom.
+
+EN: My hair is light brown.
+UZ: Qillarim oq-go‘los.
+
+EN: I'm not a doctor.
+UZ: Men vrach emas.
+
+EN: He is Japanese.
+UZ: U yapon.
+
+EN: That is my dog.
+UZ: U mening itim.
+
+EN: This is beautiful.
+UZ: Bu go‘zal.
+
+EN: Hello, old friend!
+UZ: Salam, eski do‘stim!
+
+EN: Burj Khalifa is currently the tallest skyscraper in the world.
+UZ: Burj Halifa hozirgi kunda dunyodagi eng baland osmono‘par bino deb hisoblanadi.
+
+EN: I'll go to France to study painting.
+UZ: Bo‘yashni o‘rganish uchun Frantsiyaga boraman.
+
+EN: I've lost my passport!
+UZ: Men pasportimni yo‘qotib qo‘ydim!
+
+EN: I have money.
+UZ: Menda pul bor.
+
+EN: I want to write a book.
+UZ: Bir kitob yozmoqchiman.
+
+EN: Did you buy the medicine?
+UZ: Dorini sotib oldingmi?
+
+EN: What did the doctor tell you?
+UZ: Shifokor sizga nima aytib berdi?
+
+EN: We are coming.
+UZ: Biz kelyapmiz.
+
+EN: Do you drink beer?
+UZ: Pivo ichasizmi?
+
+EN: Thank you for your attention.
+UZ: Diqqatingiz uchun rahmat.
+
+EN: I don't make mistakes.
+UZ: Men xatolar qilmayman.
+
+EN: I live in a rural area.
+UZ: Qishloq joyida yashayman.
+
+EN: I've seen her before.
+UZ: Oldin uni ko‘rgan edim.
+
+EN: I'm coming for you!
+UZ: Sen uchun kelaman!
+
+EN: Go to your room!
+UZ: Xonangizga boringiz!
+
+EN: I read a letter.
+UZ: Bir xatni o‘qidim.
+
+EN: I want to be a teacher.
+UZ: O‘qituvchi bo‘lmoq istayman.
+
+EN: I bit my tongue.
+UZ: Tilimni tishladim.
+
+EN: You will die.
+UZ: Sen o‘lasan.
+
+EN: You will eat.
+UZ: Sen yeysan.
+
+EN: You will help.
+UZ: Yordam berasan.
+
+EN: You will listen.
+UZ: Sen tinglaysan.
+
+EN: I'm not a teacher.
+UZ: Men o‘qituvchi emas.
+
+EN: I have two cats.
+UZ: Ikki mushugim bor.
+
+EN: The apple is on the table.
+UZ: Olma stolning ustida.
+
+EN: I have to change the baby's nappy.
+UZ: Chaqaloqning tagligini o‘zgartirishim kerak.
+
+EN: He's a lucky guy.
+UZ: U omadli odam.
+
+EN: Where is Laurie?
+UZ: Laurie qayerda?
+
+EN: Where is the hotel?
+UZ: Mehmonxona qayerda?
+
+EN: You may not! Don't!
+UZ: Mumkin emas!
+
+EN: The mountains are beautiful.
+UZ: Tog‘lar go‘zal.
+
+EN: I'll read the book.
+UZ: Men kitobni o‘qiyman.
+
+EN: Do you have a house?
+UZ: Uying bormi?
+
+EN: Laurie sat on the chair.
+UZ: Lori stulga o‘tqizdi.
+
+EN: Laurie drank the water.
+UZ: Lori suvni ichdi.
+
+EN: Laurie broke the glass.
+UZ: Lori shishani sindirdi.
+
+EN: Every colour has a meaning.
+UZ: Har bir rangning ma’nosi bor.
+
+EN: I changed the baby's nappy.
+UZ: Chaqaloqning tagligini o‘zgartirdim.
+
+EN: I dreamt a strange dream.
+UZ: G‘ayritabiiy tush ko‘rdim.
+
+EN: Is that a paper?
+UZ: U qog‘ozmi?
+
+EN: I took the book.
+UZ: Men kitobni oldim.
+
+EN: It is a big dog.
+UZ: Bu katta it.
+
+EN: The problem isn't ours.
+UZ: Muammo bizning emas.
+
+EN: She closes the door.
+UZ: U eshikni yopadi.
+
+EN: I will go to the school tomorrow.
+UZ: Men ertaga maktabga boraman.
+
+EN: The women's basketball team has a male coach.
+UZ: Ayollarning basketbol komandasining erkak murabbiyi bor.
+
+EN: I speak Uzbek.
+UZ: Men o‘zbekcha gapiraman.
+
+EN: Children are the flowers of our lives.
+UZ: Bolalar hayotimizning gullari.
+
+EN: May I go to the fountain?
+UZ: Favvoraga bora olamanmi?
+
+EN: Close your books.
+UZ: Kitoblaringizni berkiting.
+
+EN: I have a friend.
+UZ: Mening bir do‘stim bor.
+
+EN: There are some magazines in my room.
+UZ: Mening xonamda bir qancha jurnallar bor.
+
+EN: He began singing.
+UZ: U qo‘shiq aytishga boshladi.
+
+EN: He was innocent.
+UZ: U aybsiz bo‘ldi.
+
+EN: I don't want to learn your language.
+UZ: Sizning tilingizni o‘rganmoqchi emasman.
+
+EN: She can speak.
+UZ: U gapira oladi.
+
+EN: The baby can't speak.
+UZ: Chaqaloq gapira olmaydi.
+
+EN: Open your books.
+UZ: Kitoblaringizni oching.
+
+EN: I sometimes go to the cinema.
+UZ: Ba’zan kinoteatrga boraman.
+
+EN: I hate maths.
+UZ: Matematikani yomon ko‘raman.
+
+EN: What is this? This is a car.
+UZ: Bu nima? Bu avtomobil.
+
+EN: Emily is English.
+UZ: Emili ingliz.
+
+EN: Life on Earth may be expensive.
+UZ: Dunyoda hayot qimmat bo‘la oladi.
+
+EN: Listening to classical music and studying complement one another.
+UZ: Klassik musiqa tinglash bilan o‘qish bir-birini to‘ldiradi.
+
+EN: His eyes were dark.
+UZ: Uning ko‘zlari qora edi.
+
+EN: She is here.
+UZ: U bu yerda.
+
+EN: Melanie has accidentally killed a fly.
+UZ: Melani tasodifan bir pashsha o‘ldirdi.
+
+EN: She has red flowers.
+UZ: Uning qizil gullari bor.
+
+EN: English is written with a Latin alphabet.
+UZ: Ingliz tili lotin alifbosi bilan yozilgan.
+
+EN: What do you believe in?
+UZ: Nimaga ishonasan?
+
+EN: Didn't you used to be a teacher?
+UZ: Sen o‘qituvchi emasmiding?
+
+EN: They haven't found Tom.
+UZ: Ular Tomni topmadilar.
+
+EN: Meztli likes the moon.
+UZ: Meztliga oy yoqadi.
+
+EN: I live in India.
+UZ: Hindistonda yashayman.
+
+EN: Tom explained it to me.
+UZ: Tom menga uni aytdi.
+
+EN: The sugar is sweet.
+UZ: Shakar shirin.
+
+EN: I only have two hands.
+UZ: Menda faqat ikki qo‘l bor.
+
+EN: You are comparing apples and oranges.
+UZ: Olmalarni va apelsinlarni qiyoslayapsan.
+
+EN: The water was hot.
+UZ: Suv issiq edi.
+
+EN: I saw a rabbit in the forest.
+UZ: O‘rmonda bir quyon ko‘rdim.
+
+EN: Where is the duty-free shop?
+UZ: Boj olinmaydigan savdo do‘koni qayerda?
+
+EN: You're comparing apples and oranges.
+UZ: Olmalarni va apelsinlarni qiyoslayapsan.
+
+EN: Who goes where?
+UZ: Kim qayerga boradi?
+
+EN: I have one friend.
+UZ: Mening bir do‘stim bor.
+
+EN: Do you have WhatsApp?
+UZ: Senda WhatsApp bormi?
+
+EN: The bird is in the sky.
+UZ: Qush osmonda.
+
+EN: I was speaking only German.
+UZ: Men faqat nemischa gapirayotgan edim.
+
+EN: I can only speak French.
+UZ: Men faqat frantsuzcha gapiraman.
+
+EN: How many girls are there in this picture?
+UZ: Bu suratda qancha qiz bor?
+
+EN: How many girls are in this picture?
+UZ: Bu suratda qancha qiz bor?
+
+EN: Why don't you update your website?
+UZ: Nima uchun siz saytingizni yangilamaysiz?
+
+EN: My grandfather was an archaeologist.
+UZ: Mening bobom arxeolog edi.
+
+EN: Isn't it enough for you?
+UZ: U siz uchun yetarli emasmi?
+
+EN: I went to Uzbekistan.
+UZ: O‘zbekistonga bordim.
+
+EN: He went to Ashkhabad.
+UZ: U Ashxobodga bordi.
+
+EN: I come for you!
+UZ: Sen uchun kelaman!
+
+EN: My grandpa was an archeologist.
+UZ: Mening bobom arxeolog edi.
+
+EN: How many cats do you have?
+UZ: Qancha mushugingiz bor?
+
+EN: I'm having some cheese.
+UZ: Men pishloq yeyapman.
+
+EN: You are eating.
+UZ: Sen yeyapsan.
+
+EN: We are eating.
+UZ: Biz yeyapmiz.
+
+EN: I was married at that time.
+UZ: O‘sha vaqtda uylangan edim.
+
+EN: That was our idea.
+UZ: Bu bizning fikrimiz edi.
+
+EN: He was never sick.
+UZ: U hech qachon kasal emas edi.
+
+EN: Do you love your mother?
+UZ: Onangni sevasanmi?
+
+EN: This newspaper costs a dollar.
+UZ: Bu gazetaning narxi bir dollar turadi.
+
+EN: They must abandon the idea.
+UZ: Ular bu g‘oyadan bosh tortishlari kerak.
+
+EN: Mahmud abhors being idle.
+UZ: Mahmud bekor yurishni yoqtirmaydi.
+
+EN: Lola abhors Salim's smoking.
+UZ: Lola Salimning chekishini yoqtirmaydi.
+
+EN: My father abides by what he said.
+UZ: Mening otam doimo aytganini qiladi.
+
+EN: He is a master of ability.
+UZ: U mohir usta.
+
+EN: I shall not be able to come tomorrow.
+UZ: Men ertaga kelmayman.
+
+EN: We went aboard the ship at ten.
+UZ: Biz kemaga soat o‘nda o‘tirdik.
+
+EN: Don't leave the papers!
+UZ: Qog‘ozlarni tashlamang!
+
+EN: My room is just above.
+UZ: Mening xonam yuqorida
+
+EN: The temperature was above zero last week.
+UZ: O‘tgan hafta harorat noldan yuqori edi.
+
+EN: This text requires no abridgement.
+UZ: Bu maqolani qisqartirish shart emas.
+
+EN: Who is absent today?
+UZ: Bugun kim yo‘q?
+
+EN: Thank you, tea would be very acceptable.
+UZ: Rahmat,choy bo‘lsa yo‘q demayman.
+
+EN: A book is always an acceptable gift.
+UZ: Kitob bu yaxshi sovg‘a.
+
+EN: How did you accomplish this?
+UZ: Siz buni qanday bajardingiz?
+
+EN: He is accountable to me.
+UZ: U mening oldimda hisobot beradi.
+
+EN: He was accredited to the chairman.
+UZ: Unga rais bilan muzokara olib borish vakolati buyurilgan edi.
+
+EN: He is accustomed to getting up early.
+UZ: U erta turishga odatlangan.
+
+EN: He will never acquiesce.
+UZ: U hech qachon rozi bo‘lmaydi.
+
+EN: Do you actually mean it?
+UZ: Haqiqatda ham shuni nazarda tutyapsizmi?
+
+EN: We were at my aunt's last week.
+UZ: O‘tgan hafta biz holam nikida bo‘ldik.
+
+EN: He avoided danger.
+UZ: U xavfdan qutildi.
+
+EN: He was awarded order.
+UZ: Uni order bilan taqdirladilar.
+
+EN: Let's wait awhile!
+UZ: Biz oz kutamiz!
+
+EN: Where does your mother live?
+UZ: Onang qayerda yashaydi?
+
+EN: I want to learn Kazakh.
+UZ: Qozoq tilini o‘rganmoqchiman.
+
+EN: I want to see your picture.
+UZ: Rasmingni ko‘rmoqchiman.
+
+EN: This game is not bad.
+UZ: Bu o‘yin yomon emas.
+
+EN: Do you believe in prophecy?
+UZ: Bashoratga ishonasizmi?
+
+EN: I love the ocean.
+UZ: Okeanni yaxshi ko‘raman.
+
+EN: My telephone number is 9876-5432.
+UZ: Telefon raqamim 9876-5432.
+
+EN: Where are the books?
+UZ: Kitoblar qayerda?
+
+EN: I drink water.
+UZ: Suv ichaman.
+
+EN: This is not a dog.
+UZ: Bu it emas.
+
+EN: Since when did you become so high and mighty?
+UZ: Qachondar beri bunday katta va kuchli bo‘lib ketding?
+
+EN: Turtles don't have teeth.
+UZ: Toshbaqalarning tishlari yo‘q.
+
+EN: I live in Tashkent.
+UZ: Men Toshkentda yashayman.
+
+EN: I was born in Prague.
+UZ: Men Pragvada tug‘ulganman.
+
+EN: You could kill someone.
+UZ: Siz biron kishini o‘ldirib qo‘yishingiz mumkin.
+
+EN: Fill up this water bottle, please!
+UZ: Bu suv butilkasini to‘ldirip qo‘ying, iltimos!
+
+EN: This is not his handwriting.
+UZ: Bu uning yozuvi emas.
+
+EN: I am very smart.
+UZ: Men juda aqlliman.
+
+EN: Please wear a mask.
+UZ: Iltimos, niqob taqing.
+
+EN: We live close the school.
+UZ: Biz maktab yaqinida yashaymiz.
+
+EN: He is about thirty years old.
+UZ: U taxminan o‘ttiz yoshda.
+
+EN: When is Tom going shopping?
+UZ: Tom qachon bozorlashadi?
+
+EN: Tom isn't Mary's father. He's her uncle.
+UZ: Tom Mariyaning otasi emas. U, uning amakisi.
+
+EN: Today, I want to cook pilaf.
+UZ: Bugun, men osh pishirishni hohlayman.
+
+EN: I refuse to use public restrooms, as they are very unhygienic.
+UZ: Juda antigigiyenik bo‘lganidan jamoat hojatxonalaridan foydalanishni rad etaman.
+
+EN: They are at the museum.
+UZ: Ular muzeyda.
+
+EN: We all thought that Tom might kill himself.
+UZ: Biz hammamiz Tom o‘zini o‘ldirishi mumkin deb o‘ylagandik.
+
+EN: I couldn't get into the store because all the doors were locked.
+UZ: Barcha eshiklar qulflanganidan do‘konga kirolmadim.
+
+EN: The president likes to travel.
+UZ: Prezident sayohat qilishni yaxshi ko‘radi.
+
+EN: Social media waste your time.
+UZ: Ijtimoiy tarmoqlar vaqtingizni yo‘qotadi.
+
+EN: Ziri gave a talk about the Berber language.
+UZ: Ziri berber tili haqida nutq so‘zladi.
+
+EN: The king lives in the castle.
+UZ: Qirol qal’ada yashaydi.
+
+EN: You can't eat money.
+UZ: Pul yeyolmaysan.
+
+EN: Tom tried to catch the children's attention.
+UZ: Tom bolalarning e’tiborini jalb qilishga harakat qildi.
+
+EN: I want to rent a bicycle.
+UZ: Velosiped ijaraga olmoqchiman.
+
+EN: This is my passport.
+UZ: Bu mening pasportim.
+
+EN: If it rains, the picnic will be canceled.
+UZ: Agar yomg‘ir yog‘sa, piknik bekor qilinadi.
+
+EN: Where's our son?
+UZ: O‘g‘limiz qayerda?
+
+EN: Where's our daughter?
+UZ: Qizimiz qayerda?
+
+EN: They didn't have a cat.
+UZ: Ularning mushuki yo‘q edi.
+
+EN: She decided to move to Belgium.
+UZ: U Belgiyaga ko‘chib o‘tishga qaror qildi.
+

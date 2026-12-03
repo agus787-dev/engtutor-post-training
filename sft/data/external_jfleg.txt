@@ -1,0 +1,591 @@
+# JFLEG learner sentences with human corrections (Hugging Face jhu-clsp/jfleg, CC BY-NC-SA 4.0),
+# filtered by fetch_external.py. Format: 'WRONG:' sentence with a mistake, 'RIGHT:' corrected sentence.
+
+WRONG: I want to talk about nocive or bad products like alcohol, hair spray and cigarrets.
+RIGHT: I want to talk about harmful or bad products like alcohol, hair spray and cigarettes.
+
+WRONG: There are several reason.
+RIGHT: There are several reasons.
+
+WRONG: I will explain my points of views in the following paragraphs.
+RIGHT: I will explain my point of view in the following paragraphs.
+
+WRONG: In the lecture, however, professor oppose the reading statement.
+RIGHT: In the lecture, however, the professor opposed the reading statement.
+
+WRONG: He last choosed to learn truth.
+RIGHT: He last chose to learn the truth.
+
+WRONG: For this reason, the number of cars would be decrease in the future.
+RIGHT: For this reason, the number of cars would decrease in the future.
+
+WRONG: Also, I have traveled in a group without tour guide.
+RIGHT: Also, I have traveled in a group without a tour guide.
+
+WRONG: Otherwise, it will be a problem for us to understand certain thing in life.
+RIGHT: Otherwise, it will be a problem for us to understand certain things in life.
+
+WRONG: Because the fashional culture has been changed.
+RIGHT: Because the fashion culture has changed.
+
+WRONG: Nowadays, we need a person who are capable of all sorts of works.
+RIGHT: Nowadays, we need a person who is capable of all sorts of works.
+
+WRONG: As the cities were smallers, it was less violence, noise, traffic...
+RIGHT: As the cities were smaller, there was less violence, noise, traffic...
+
+WRONG: In early industry, a lot of warker worked together.
+RIGHT: In early industry, a lot of workers worked together.
+
+WRONG: I have several reason to support my choice.
+RIGHT: I have several reasons that support my choice.
+
+WRONG: Now we have all information around us.
+RIGHT: Now we have information all around us.
+
+WRONG: And like the citizens of the developed countries, these people want to possess cars themselves.
+RIGHT: And like the citizens of developed countries, these people want to own cars themselves.
+
+WRONG: So the conclusion is clear.
+RIGHT: So, the conclusion is clear.
+
+WRONG: However, this reading passage casts douts on the speaker's mention.
+RIGHT: However, this reading passage casts doubts on the speaker's mention.
+
+WRONG: What we do now, we will able to do later.
+RIGHT: What we do now, we will be able to do later.
+
+WRONG: For instance we can consider that evolution exists.
+RIGHT: For instance, we can consider that evolution exists.
+
+WRONG: Many people killed by car.
+RIGHT: Many people are killed by cars.
+
+WRONG: And they can make a products and sell it cheaper than most countries.
+RIGHT: And they can make products and sell them cheaper than most countries.
+
+WRONG: This way is the cheapest way for people to have a trip.
+RIGHT: This is the cheapest way for people to take a trip.
+
+WRONG: On the other hand each academic field needs specialists in order to progress.
+RIGHT: On the other hand, each academic field needs specialists in order to progress.
+
+WRONG: For example one man is a football club fans.
+RIGHT: For example, one man is a football club fan.
+
+WRONG: The consumers also know how advertisemnets are.
+RIGHT: The consumers also know how advertisements are.
+
+WRONG: There are very successful politicians that never tried somthing new.
+RIGHT: There are very successful politicians that have never tried something new.
+
+WRONG: You can become smarter than the other people.
+RIGHT: You can become smarter than other people.
+
+WRONG: Therfore, we have to reduced sulfur and nitrogen dioxide.
+RIGHT: Therefore, we have to reduce sulfur and nitrogen dioxide.
+
+WRONG: Most of the the things I hear are not true.
+RIGHT: Most of the things I hear are not true.
+
+WRONG: Also they have more responsibilities than young person.
+RIGHT: Also, they have more responsibilities than young people.
+
+WRONG: I, on the other hand, have no major responsibility other than studying.
+RIGHT: I, on the other hand, have no major responsibilities other than studying.
+
+WRONG: It's is very obbvious that more cars will be sold there.
+RIGHT: It is very obvious that more cars will be sold there.
+
+WRONG: Second, Sphinx is known for Old Kingdom king.
+RIGHT: Second, Sphinx is known for an Old Kingdom king.
+
+WRONG: They behave as though they were just spontaneously praising a product during noring normal conversation.
+RIGHT: They behave as though they were just spontaneously praising a product during normal conversation.
+
+WRONG: To my surprize nothing happened.
+RIGHT: To my surprise, nothing happened.
+
+WRONG: We must trust ourselves
+RIGHT: We must trust ourselves.
+
+WRONG: That seems why people live for.
+RIGHT: That seems what people live for.
+
+WRONG: There are many people that don't think before take a choose.
+RIGHT: There are many people that don't think before making a choice.
+
+WRONG: I sad yes.
+RIGHT: I said yes.
+
+WRONG: New plant could not grow after the fires.
+RIGHT: New plants could not grow after the fires.
+
+WRONG: They are not stop at the same.
+RIGHT: They do not stop at the same.
+
+WRONG: Successful people had gone through lots of hardship.
+RIGHT: Successful people have gone through lots of hardship.
+
+WRONG: Even the magnitides on Mars are no evidence of life on Mars.
+RIGHT: Even the magnitudes on Mars are no evidence of life on Mars.
+
+WRONG: Because you share only a single interest, thus making you a loner.
+RIGHT: Because you share only a single interest, this makes you a loner.
+
+WRONG: But by then we have already bought the product and end up loosing the money.
+RIGHT: But by then, we have already bought the product and end up losing the money.
+
+WRONG: My 1 0th exam and 1 2th exam is very good.
+RIGHT: My 1 0th exam and 1 2th exam are very good.
+
+WRONG: But after a few days, I found myself enjoying in it.
+RIGHT: But after a few days, I found myself enjoying it.
+
+WRONG: It's really a good film.
+RIGHT: It's a really good film.
+
+WRONG: However, companies tend to cut thier profits for workers.
+RIGHT: However, companies tend to cut their profits for workers.
+
+WRONG: The one is the Copper Scroll.
+RIGHT: This one is the Copper Scroll.
+
+WRONG: So, Ho Chi Minh city will develope
+RIGHT: So, Ho Chi Minh city will develop.
+
+WRONG: This is important thing.
+RIGHT: This is an important thing.
+
+WRONG: Next, kids are more attractive to the advertisements.
+RIGHT: Next, kids are more attracted to the advertisements.
+
+WRONG: In simple words they say they lost their appeal.
+RIGHT: In simple words, they say they lost their appeal.
+
+WRONG: Then, define your goals and work hard to achieve them.
+RIGHT: Then define your goals and work hard to achieve them.
+
+WRONG: Firstly, I think that communities equal human rerationship.
+RIGHT: Firstly, I think that communities equal human relationships.
+
+WRONG: So the importance of communities in sosiety decreased.
+RIGHT: So the importance of communities in society decreased.
+
+WRONG: To respond adequately to the world we live in we need to understand it first.
+RIGHT: To respond adequately to the world we live in, we need to understand it first.
+
+WRONG: I have a reason that study English.
+RIGHT: I have a reason to study English.
+
+WRONG: Second, if there is any problem with the goods.
+RIGHT: Second, if there are any problems with the goods.
+
+WRONG: One reason is that endangered animals is breaking nature.
+RIGHT: One reason is that endangered animals are breaking nature.
+
+WRONG: Do we consider her as a smart girl?
+RIGHT: Do we consider her a smart girl?
+
+WRONG: We don't usually study these subject very deaply.
+RIGHT: We don't usually study these subjects very deeply.
+
+WRONG: It would be a really wasteful idean.
+RIGHT: It would be a really wasteful idea.
+
+WRONG: Others would like to spend more time shopping than going around the places.
+RIGHT: Others would like to spend more time shopping than going around places.
+
+WRONG: This person guides you through paradise and takes you to wonderfull places.
+RIGHT: This person guides you through paradise and takes you to wonderful places.
+
+WRONG: He poinetd out that climate plays a role in the erosion of materials.
+RIGHT: He pointed out that the climate plays a role in the erosion of materials.
+
+WRONG: Usually i don't want just myself in an unknown place.
+RIGHT: Usually, I don't want just myself in an unknown place.
+
+WRONG: Now, I am a really happy girl because I find my confidence.
+RIGHT: Now I am a really happy girl because I found my confidence.
+
+WRONG: Does age actually have an impact on the way you live your own life?
+RIGHT: Does age actually have an impact on the way you live your life?
+
+WRONG: In today's world whe have just developed the first aspect.
+RIGHT: In today's world, we have just developed the first aspect.
+
+WRONG: It called " ballast water ".
+RIGHT: It's called " ballast water ".
+
+WRONG: It's modren life now.
+RIGHT: It's modern life now.
+
+WRONG: And people can not ready to pay the taxes.
+RIGHT: And people are not ready to pay the taxes.
+
+WRONG: Every knowledge is connected each other.
+RIGHT: All knowledge is connected to each other.
+
+WRONG: That is to say, not all the old things lead to the failure.
+RIGHT: That is to say, not all old things lead to failure.
+
+WRONG: He may fell afraid or terrible when the same thing happened to him.
+RIGHT: He may feel afraid or terrible when the same thing happens to him.
+
+WRONG: Some people might bring good plan to you.
+RIGHT: Some people might bring a good plan to you.
+
+WRONG: Many scientists searched the area, but they can't find particles.
+RIGHT: Many scientists searched the area, but they couldn't find particles.
+
+WRONG: It would lead to tremendous air and noise population.
+RIGHT: It would lead to tremendous air and noise pollution.
+
+WRONG: I especially practiced for hitting rather than receiving.
+RIGHT: I specifically practiced for hitting rather than receiving.
+
+WRONG: So, to achieve that goal different techniques are used.
+RIGHT: So, to achieve that goal, different techniques are used.
+
+WRONG: Many climbers died because the coldness and lack of oxygen.
+RIGHT: Many climbers died because of the cold and lack of oxygen.
+
+WRONG: The government also should try to reduce the striped bass population.
+RIGHT: The government should also try to reduce the striped bass population.
+
+WRONG: Nevertheless, this city is having a big change.
+RIGHT: Nevertheless, this city is undergoing a big change.
+
+WRONG: That's why he is a legend in these days and people repect him.
+RIGHT: That's why he is a legend in these days and people respect him.
+
+WRONG: I am pleased to know intelligent peple and learn about things which I don't know.
+RIGHT: I am pleased to know intelligent people and learn about things that I don't know.
+
+WRONG: We have a lot of paper have to write.
+RIGHT: We have a lot of papers to write.
+
+WRONG: A person with broad knowlege will help him to renovate.
+RIGHT: A person with broad knowledge will help him renovate.
+
+WRONG: This inadequate amount of fuel force us to use less cars.
+RIGHT: This inadequate amount of fuel forces us to use less cars.
+
+WRONG: In malysia, there are a lot of cars.
+RIGHT: In Malaysia, there are a lot of cars.
+
+WRONG: An example that would make this categorization problemmatic is an architect.
+RIGHT: An example that would make this categorization problematic is an architect.
+
+WRONG: Nowadays, the society is changing drasticly.
+RIGHT: Nowadays, society is changing drastically.
+
+WRONG: The cause of the Tunguska explosion is asteroid.
+RIGHT: The cause of the Tunguska explosion was an asteroid.
+
+WRONG: Actually it might not be true.
+RIGHT: Actually, it might not be true.
+
+WRONG: The cutting the dead trees is called salvage logging.
+RIGHT: The cutting of dead trees is called salvage logging.
+
+WRONG: They have to contact variety fields to find out what their interests are.
+RIGHT: They have to contact a variety of fields to find out what their interests are.
+
+WRONG: This doesn't mean that because you take risks you are going to succed.
+RIGHT: This doesn't mean that because you take risks you are going to succeed.
+
+WRONG: Due to this, I feel that specialized students have more opportunity in future.
+RIGHT: Due to this, I feel that specialized students have more opportunities in the future.
+
+WRONG: Some people can encounter with people we have no idea about.
+RIGHT: Some people can encounter people we have no idea about.
+
+WRONG: When my grandmother getting old, she could not move her body easily.
+RIGHT: When my grandmother was getting old, she could not move her body easily.
+
+WRONG: First, young people have a active mind.
+RIGHT: First, young people have active minds.
+
+WRONG: The commercial was defenately more impressive than the product itself.
+RIGHT: The commercial was definitely more impressive than the product itself.
+
+WRONG: And one of them was my friend who had seriouse prblems with her health.
+RIGHT: And one of them was my friend who had serious problems with her health.
+
+WRONG: I expect human can make new material to replace gas but it is very difficult.
+RIGHT: I expect humans can make new material to replace gas but it is very difficult.
+
+WRONG: At this stage, youth require experience of older people to fight this depression.
+RIGHT: At this stage, youth require the experience of older people to fight this depression.
+
+WRONG: But i find out that the quality of the bat was very bad.
+RIGHT: But I found out that the quality of the bat was very bad.
+
+WRONG: The professor also says that soy bean should be used as fod for the fish.
+RIGHT: The professor also says that soy beans should be used as food for the fish.
+
+WRONG: When they down to the forest then produced fire.
+RIGHT: When they went down to the forest, then produced fire.
+
+WRONG: If I have one sujest.
+RIGHT: I have one suggestion.
+
+WRONG: Einstien's seminal theory of relativity is proved by facts.
+RIGHT: Einstein's seminal theory of relativity is proven by facts.
+
+WRONG: While i was there someone tried to steal my bag and passport.
+RIGHT: While I was there, someone tried to steal my bag and passport.
+
+WRONG: Because the rest of the period the way they work could be different.
+RIGHT: Because of the rest of the period, the way they work could be different.
+
+WRONG: This will definitely cause some promblems.
+RIGHT: This will definitely cause some problems.
+
+WRONG: For example; Smoking, I know that smoking is bad.
+RIGHT: For example, smoking; I know that smoking is bad.
+
+WRONG: It mentions about the cane toad which threatens many local species in Australia.
+RIGHT: It mentions the cane toad, which threatens many local species in Australia.
+
+WRONG: By trial and error I succeedded which gave me a very good feeling about myself.
+RIGHT: By trial and error I succeeded, which gave me a very good feeling about myself.
+
+WRONG: Understand how they work would give students a better lesson.
+RIGHT: Understanding how they work would give students a better lesson.
+
+WRONG: In a group trip, we are forced to the goup time schedules.
+RIGHT: In a group trip, we are forced to follow the group time schedules.
+
+WRONG: They have espessial diet.
+RIGHT: They have a special diet.
+
+WRONG: If a person just know the facts, he would never think about the possibilities.
+RIGHT: If a person just knows the facts, he would never think about the possibilities.
+
+WRONG: They do not want to regret of their lives on earth.
+RIGHT: They do not want to regret their lives on earth.
+
+WRONG: This implies that there can be instances were no such overstating take place at all.
+RIGHT: This implies that there can be instances where no such overstating takes place at all.
+
+WRONG: So to solve that kinds of problem they will have to use their understanding.
+RIGHT: So to solve that kind of problem they will have to use their understanding.
+
+WRONG: The first reason is that Groval warming did not connect with Anasazi disappearing.
+RIGHT: The first reason is that global warming did not connect with the Anasazi disappearing.
+
+WRONG: If they really interested in these courses, it's all right.
+RIGHT: If they are really interested in these courses, it's all right.
+
+WRONG: Therefore it is possible to believe that explosion of Tunguska was the explosion of asteroid.
+RIGHT: Therefore it is possible to believe that the explosion of Tunguska was the explosion of an asteroid.
+
+WRONG: The mainly reasons are such as following.
+RIGHT: The main reasons are such as the following.
+
+WRONG: Sometimes their teachers only teach about the facts, which are easier to memorize.
+RIGHT: Sometimes their teachers only teach the facts, which are easier to memorize.
+
+WRONG: We will feel confusion and we won't see matters clear.
+RIGHT: We will feel confusion and we won't see matters clearly.
+
+WRONG: This priedo not enough to evaluate the student.
+RIGHT: This period is not enough to evaluate the student.
+
+WRONG: Before selecting a product, everybody should read carefully all the information available about it.
+RIGHT: Before selecting a product, everybody should carefully read all the information available about it.
+
+WRONG: Because of this, I prefer studying concepts and ideas more thad learnig facts.
+RIGHT: Because of this, I prefer studying concepts and ideas more than learning facts.
+
+WRONG: Therfor, I think it will be more cars than today.
+RIGHT: Therefore, I think there will be more cars than today.
+
+WRONG: It may tell us how large the world it is.
+RIGHT: It may tell us how large the world is.
+
+WRONG: Many people think that treasure never existed, but in reality it exits.
+RIGHT: Many people think that treasure never existed, but in reality it exists.
+
+WRONG: Maybe I can not enjoy in real meaning and I am tired.
+RIGHT: Maybe I can not enjoy the real meaning and I am tired.
+
+WRONG: She also use this to challenge the reading passage.
+RIGHT: She also uses this to challenge the reading passage.
+
+WRONG: When we go to their home, they look like to be hapiness.
+RIGHT: When we go to their home, they look to be happy.
+
+WRONG: It is necessary a breakthrough event or product to succeed.
+RIGHT: It is necessary for a breakthrough event or product to succeed.
+
+WRONG: Second, old houses can stands in the way of the development of communicates.
+RIGHT: Second, old houses can stand in the way of the development of communities.
+
+WRONG: In addition, it uses the North Satr to migrate directly to the north.
+RIGHT: In addition, it uses the North Star to migrate directly to the north.
+
+WRONG: Sometimes, even a personality, like a famous actor, becomes this truthworthy voice.
+RIGHT: Sometimes, even a personality, like a famous actor, becomes this trustworthy voice.
+
+WRONG: Attendence does not mean that teenegers are fully participating in class.
+RIGHT: Attendance does not mean that teenagers are fully participating in class.
+
+WRONG: Because it had creative and innovation.
+RIGHT: Because it had creativity and innovation.
+
+WRONG: Their life is repeteation of studying and learning.
+RIGHT: Their life is a repetition of studying and learning.
+
+WRONG: But there are several reasons that drawn me into this conclusion.
+RIGHT: But there are several reasons that draw me to this conclusion.
+
+WRONG: Who can say no to a buissnes that can make your life more safe?
+RIGHT: Who can say no to a business that can make your life more safe?
+
+WRONG: The more I study, the more I satisfy.
+RIGHT: The more I study, the more I'm satisfied.
+
+WRONG: Billions of peple use it every day.
+RIGHT: Billions of people use it every day.
+
+WRONG: Major improvements should be done in public transportation to get peolpe give up their vehicles.
+RIGHT: Major improvements should be done in public transportation to get people to give up their vehicles.
+
+WRONG: We alwayse joke around or doing something stupid.
+RIGHT: We always joke around or do something stupid.
+
+WRONG: Gone are those days when only rich could have afforded it.
+RIGHT: Gone are the days when only the rich could have afforded it.
+
+WRONG: This doesn't destroy our culture, because our culture has changed.
+RIGHT: This doesn't destroy our culture because our culture has changed.
+
+WRONG: The basic requirements of today's man has changed.
+RIGHT: The basic requirements of today's man have changed.
+
+WRONG: But the only one reason is that they are never give up.
+RIGHT: But the only reason is that they are never giving up.
+
+WRONG: The population explosion is another factor catalysing the consumption of energy resources.
+RIGHT: The population explosion is another factor catalyzing the consumption of energy resources.
+
+WRONG: Speed camera can be placed in many locations along a highway.
+RIGHT: Speed cameras can be placed in many locations along a highway.
+
+WRONG: Therefore, I can more enjoy the trip without.
+RIGHT: Therefore, I can enjoy the trip more without.
+
+WRONG: Youngsters, being healthy, have less things to worry about.
+RIGHT: Youngsters, being healthy, have fewer things to worry about.
+
+WRONG: To find new concepts and using it in their future job.
+RIGHT: To find new concepts and use it in their future jobs.
+
+WRONG: That means, just learn facts are not going to leave temporaty to students.
+RIGHT: That means, just learn facts are not going to leave temporal to students.
+
+WRONG: The other is about the extreme lengths to conserve water.
+RIGHT: The other is about the extreme lengths taken to conserve water.
+
+WRONG: We do not need to look for parking space.
+RIGHT: We do not need to look for a parking space.
+
+WRONG: Have you ever think about this?
+RIGHT: Have you ever thought about this?
+
+WRONG: However, almost all of tour guide would go there with my group members and me.
+RIGHT: However, almost all of the tour guides would go there with my group members and me.
+
+WRONG: It can be good opportunity to make their own time to do anything.
+RIGHT: It can be a good opportunity to make their own time to do anything.
+
+WRONG: However, I have different way of thinking toward the quote.
+RIGHT: However, I have a different way of thinking about the quote.
+
+WRONG: This is an effective solution to stop an advancing fires.
+RIGHT: This is an effective solution to stop an advancing fire.
+
+WRONG: Developing communities want to build more modern duildings.
+RIGHT: Developing communities want to build more modern buildings.
+
+WRONG: But that does not mean that I do not respect and admire the others..
+RIGHT: But that does not mean that I do not respect and admire the others.
+
+WRONG: First, we can protect our enviroment by saving oil and gas
+RIGHT: First, we can protect our environment by saving oil and gas.
+
+WRONG: I support my feel that it can be part of life.
+RIGHT: I support my feeling that it can be part of life.
+
+WRONG: Anther reason to joing a big company is job security.
+RIGHT: Anther reason to join a big company is job security.
+
+WRONG: For example banks have many very specialized departements.
+RIGHT: For example, banks have many very specialized departments.
+
+WRONG: They dont have to read spacific books and articles just because they love the topic.
+RIGHT: They don't have to read specific books and articles just because they love the topic.
+
+WRONG: Everybody deserve to enjoy life.
+RIGHT: Everybody deserves to enjoy life.
+
+WRONG: For usually success is connected with some achievement.
+RIGHT: Usually success is connected with some achievement.
+
+WRONG: Many people whaching advertise.
+RIGHT: Many people watch advertisements.
+
+WRONG: Also, it is more comfotable to moving.
+RIGHT: Also, it is more comfortable to move.
+
+WRONG: When Google was founded other Internet search machines already existed.
+RIGHT: When Google was founded, other Internet search engines already existed.
+
+WRONG: I want broad knowedge of many academic.
+RIGHT: I want broad knowledge of many academics.
+
+WRONG: Because getting old is not just age.
+RIGHT: Because getting old is not just about age.
+
+WRONG: For exsample I like to go to a big city like New York.
+RIGHT: For example, I like to go to a big city like New York.
+
+WRONG: Do you give it to another person to solve?
+RIGHT: Did you give it to another person to solve?
+
+WRONG: And this might propably mean that our knowledge in limited.
+RIGHT: And this might mean that our knowledge is limited.
+
+WRONG: Thus, after you return to the city, you may became brothers.
+RIGHT: Thus, after you return to the city, you may become brothers.
+
+WRONG: Becaus we need food.
+RIGHT: Because we need food.
+
+WRONG: When there is need to do something, young peolpe do not think.
+RIGHT: When there is a need to do something, young people do not think.
+
+WRONG: Accordingly, most of students have learned many subjects in their school.
+RIGHT: Accordingly, most students have learned many subjects in their school.
+
+WRONG: And I going to anothere country.
+RIGHT: And I am going to another country.
+
+WRONG: Imagine, we could have trees in our garden that produce cherrrys and apples.
+RIGHT: Imagine, we could have trees in our garden that produce cherries and apples.
+
+WRONG: I guduate in university.
+RIGHT: I graduated from university.
+
+WRONG: A lesson is another new thing you gained from an experience.
+RIGHT: A lesson is another new thing you gain from an experience.
+
+WRONG: The youth today are aware of their responsibilites as a citizen.
+RIGHT: The youth today are aware of their responsibilities as a citizen.
+
+WRONG: Members gather money for the funeral and help them.
+RIGHT: Members gather money for the funeral to help them.
+

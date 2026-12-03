@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EngTutor</title>
+<style>
+  :root {
+    --bg: #ffffff; --side: #f5f7fb; --fg: #0f172a; --muted: #64748b; --line: #e2e8f0;
+    --hover: #eaf0fb; --user: #2563eb; --user-fg: #ffffff; --accent: #2563eb; --accent-dark: #1d4ed8;
+    --accent-soft: #eff4ff; --accent-fg: #ffffff; --shadow: 0 4px 16px rgba(37, 99, 235, .08);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+         background: var(--bg); color: var(--fg); display: flex; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  .icon-btn { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; color: var(--muted); }
+  .icon-btn:hover { background: var(--hover); color: var(--fg); }
+
+  /* Sidebar */
+  #side { width: 260px; flex-shrink: 0; background: var(--side); border-right: 1px solid var(--line);
+          display: flex; flex-direction: column; padding: 12px; gap: 6px; }
+  body.side-closed #side { display: none; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 4px 4px 10px; }
+  .brand b { flex: 1; font-size: 17px; }
+  .logo { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, #3b82f6, var(--accent-dark)); color: var(--accent-fg);
+          display: grid; place-items: center; font-weight: 700; }
+  .new-chat { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; font-weight: 500; }
+  .new-chat:hover { background: var(--hover); }
+  .new-chat .plus { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; }
+  .side-label { font-size: 12px; color: var(--muted); padding: 12px 10px 4px; }
+  .history { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 2px; }
+  .history .item { display: flex; align-items: center; border-radius: 8px; }
+  .history .item:hover { background: var(--hover); }
+  .history .item.active { background: var(--accent-soft); color: var(--accent-dark); font-weight: 500; }
+  .history .item button.open { flex: 1; text-align: left; padding: 7px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+  .history .item button.del { visibility: hidden; padding: 0 8px; color: var(--muted); }
+  .history .item:hover button.del { visibility: visible; }
+  .side-foot { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .server { display: flex; align-items: center; gap: 10px; padding: 6px 10px; font-size: 13px; }
+  .server small { color: var(--muted); display: block; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #bbb; flex-shrink: 0; }
+  .dot.ok { background: #2e9d5b; } .dot.bad { background: #d0453b; }
+  .lang { display: flex; gap: 4px; padding: 0 10px; }
+  .lang button { padding: 3px 10px; border-radius: 6px; font-size: 12px; border: 1px solid var(--line); }
+  .lang button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Main */
+  main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .topbar { height: 52px; display: flex; align-items: center; gap: 8px; padding: 0 12px; }
+  .topbar .title { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .open-side { display: none; }
+  body.side-closed .open-side { display: grid; }
+  .welcome { text-align: center; padding: 0 16px 24px; }
+  .welcome .logo { width: 44px; height: 44px; font-size: 22px; border-radius: 12px; margin: 0 auto 14px; }
+  .welcome h1 { font-weight: 650; font-size: 30px; margin: 0 0 6px; letter-spacing: -.02em; }
+  .welcome p { color: var(--muted); margin: 0; }
+  body.empty main { justify-content: center; }
+  body.empty #scroll, body.empty .topbar .title { display: none; }
+  body:not(.empty) .welcome { display: none; }
+  #scroll { flex: 1; overflow: auto; }
+  .col { max-width: 760px; margin: 0 auto; padding: 16px 20px 24px; }
+  .msg { margin: 18px 0; white-space: pre-wrap; word-wrap: break-word; }
+  .msg.user { display: flex; justify-content: flex-end; }
+  .msg.user .bubble { background: var(--user); color: var(--user-fg); padding: 10px 16px; border-radius: 18px 18px 4px 18px; max-width: 80%; }
+  .msg.bot .who { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 4px; white-space: normal; }
+  .msg.bot .who .logo { width: 22px; height: 22px; font-size: 12px; border-radius: 6px; }
+  .msg.bot .text:empty::after { content: "▍"; animation: blink 1s infinite; color: var(--muted); }
+  .msg .err { color: #d0453b; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Composer */
+  .composer-wrap { padding: 0 20px 18px; }
+  .composer { max-width: 760px; margin: 0 auto; border: 1px solid var(--line); border-radius: 18px;
+              background: #fff; box-shadow: var(--shadow); padding: 12px 12px 8px 16px; transition: border-color .15s, box-shadow .15s; }
+  .composer:focus-within { border-color: #93b4f5; box-shadow: 0 0 0 4px rgba(37, 99, 235, .10); }
+  .composer textarea { width: 100%; border: 0; outline: 0; resize: none; font: inherit; max-height: 200px; background: transparent; }
+  .composer .row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+  .picker { position: relative; }
+  .picker-btn { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; font-size: 13px; color: var(--muted); }
+  .picker-btn:hover { background: var(--hover); color: var(--fg); }
+  .menu { position: absolute; right: 0; bottom: 40px; width: 300px; background: #fff; border: 1px solid var(--line);
+          border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.12); padding: 6px; display: none; z-index: 5; }
+  .menu.open { display: block; }
+  .menu .group { font-size: 12px; color: var(--muted); padding: 6px 10px 2px; }
+  .menu button { display: block; width: 100%; text-align: left; padding: 8px 10px; border-radius: 8px; }
+  .menu button:hover { background: var(--hover); }
+  .menu button small { display: block; color: var(--muted); font-size: 12px; }
+  .menu button.sel b::after { content: "  ✓"; color: var(--accent); }
+  .send { width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: #fff; display: grid; place-items: center; }
+  .send:hover:not(:disabled) { background: var(--accent-dark); }
+  .send:disabled { opacity: .35; cursor: default; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px auto 0; max-width: 760px; }
+  body:not(.empty) .chips { display: none; }
+  .chips button { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: var(--muted); }
+  .chips button:hover { background: var(--accent-soft); color: var(--accent-dark); border-color: #bfd3fb; }
+  .hint { text-align: center; font-size: 12px; color: var(--muted); margin-top: 10px; }
+</style>
+</head>
+<body class="empty">
+
+<aside id="side">
+  <div class="brand">
+    <div class="logo">E</div><b>EngTutor</b>
+    <button class="icon-btn" id="closeSide" title="Close sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+    </button>
+  </div>
+  <button class="new-chat" id="newChat"><span class="plus">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+  </span><span data-i18n="newChat"></span></button>
+  <div class="side-label" data-i18n="chats"></div>
+  <div class="history" id="history"></div>
+  <div class="side-foot">
+    <div class="server"><span class="dot" id="dot"></span><span><span data-i18n="server"></span><small id="serverText"></small></span></div>
+    <div class="lang"><button data-lang="en">EN</button><button data-lang="uz">UZ</button></div>
+  </div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <button class="icon-btn open-side" id="openSide" title="Open sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+    </button>
+    <div class="title" id="convTitle"></div>
+  </div>
+
+  <div class="welcome">
+    <div class="logo">E</div>
+    <h1 id="greeting"></h1>
+    <p data-i18n="welcomeSub"></p>
+  </div>
+
+  <div id="scroll"><div class="col" id="chat"></div></div>
+
+  <div class="composer-wrap">
+    <form class="composer" id="form">
+      <textarea id="input" rows="1" autofocus></textarea>
+      <div class="row">
+        <div class="picker">
+          <button type="button" class="picker-btn" id="pickerBtn">
+            <span id="pickerLabel">…</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="menu" id="menu"></div>
+        </div>
+        <button class="send" id="send" type="submit" disabled></button>
+      </div>
+    </form>
+    <div class="chips" id="chips"></div>
+    <div class="hint" id="hint"></div>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// ---------- Texts in two languages ----------
+const T = {
+  en: {
+    newChat: "New chat", chats: "Chats", server: "Server", online: "online", offline: "offline — start server.py",
+    welcomeSub: "Your English tutor. Ask about words, grammar or translation.",
+    placeholder: "Ask EngTutor…", morning: "Good morning", afternoon: "Good afternoon", evening: "Good evening",
+    hintBase: "Base model: it only continues your text (next-token prediction), it does not answer like an assistant.",
+    untitled: "New chat", error: "Error: ",
+  },
+  uz: {
+    newChat: "Yangi suhbat", chats: "Suhbatlar", server: "Server", online: "ishlayapti", offline: "o‘chiq — server.py ni ishga tushiring",
+    welcomeSub: "Ingliz tili bo‘yicha yordamchingiz. So‘z, grammatika yoki tarjima haqida so‘rang.",
+    placeholder: "EngTutor’dan so‘rang…", morning: "Xayrli tong", afternoon: "Xayrli kun", evening: "Xayrli kech",
+    hintBase: "Base model: u faqat matningizni davom ettiradi (keyingi token bashorati), yordamchi kabi javob bermaydi.",
+    untitled: "Yangi suhbat", error: "Xato: ",
+  },
+};
+// Example questions (from the tasks in MODEL_SPEC.md)
+const CHIPS = [
+  "'Apple' so'zi nimani anglatadi?",
+  "Present Simple qachon ishlatiladi?",
+  "Tarjima qil: Men maktabga boraman.",
+  "Xatoni tuzat: She go to school.",
+];
+
+let lang = localStorage.getItem("lang") || "en";
+let models = [], modelId = localStorage.getItem("model") || "base";
+let chats = JSON.parse(localStorage.getItem("chats") || "[]");   // [{id, title, messages:[{role, content, model}]}]
+let current = null, controller = null;
+
+const t = k => T[lang][k];
+const save = () => localStorage.setItem("chats", JSON.stringify(chats));
+const modelLabel = id => (models.find(m => m.id === id) || { label: id }).label;
+
+function greeting() {
+  const h = new Date().getHours();
+  return h < 12 ? t("morning") : h < 18 ? t("afternoon") : t("evening");
+}
+
+// ---------- Language ----------
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  $("input").placeholder = t("placeholder");
+  $("greeting").textContent = greeting() + "!";
+  $("chips").replaceChildren(...CHIPS.map(q => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = q;
+    b.onclick = () => { $("input").value = q; $("form").requestSubmit(); };
+    return b;
+  }));
+  renderPicker(); renderHistory(); checkServer();
+}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => { lang = b.dataset.lang; localStorage.setItem("lang", lang); applyLang(); });
+
+// ---------- Server status + models ----------
+async function checkServer() {
+  try {
+    models = await (await fetch("/api/models")).json();
+    $("dot").className = "dot ok"; $("serverText").textContent = t("online");
+    if (!models.some(m => m.id === modelId && m.available)) modelId = models[0].id;
+  } catch {
+    $("dot").className = "dot bad"; $("serverText").textContent = t("offline");
+  }
+  renderPicker();
+}
+
+// ---------- Model picker ----------
+function renderPicker() {
+  const m = models.find(m => m.id === modelId);
+  $("pickerLabel").textContent = m ? m.label : "…";
+  $("hint").textContent = m && m.pretrained ? t("hintBase") : "";
+  const menu = $("menu"); menu.replaceChildren();
+  let group = null;
+  for (const m of models) {
+    if (m.group !== group) { group = m.group; const g = document.createElement("div"); g.className = "group"; g.textContent = group; menu.append(g); }
+    const b = document.createElement("button"); b.type = "button"; b.disabled = !m.available;
+    b.className = m.id === modelId ? "sel" : "";
+    b.innerHTML = "<b></b><small></small>";
+    b.querySelector("b").textContent = m.label;
+    b.querySelector("small").textContent = lang === "uz" ? m.desc : m.desc_en;
+    b.onclick = () => { modelId = m.id; localStorage.setItem("model", modelId); menu.classList.remove("open"); renderPicker(); };
+    menu.append(b);
+  }
+}
+$("pickerBtn").onclick = e => { e.stopPropagation(); $("menu").classList.toggle("open"); };
+document.addEventListener("click", () => $("menu").classList.remove("open"));
+
+// ---------- Chat history (saved in the browser) ----------
+function renderHistory() {
+  const h = $("history"); h.replaceChildren();
+  for (const c of chats) {
+    const item = document.createElement("div"); item.className = "item" + (current && c.id === current.id ? " active" : "");
+    const open = document.createElement("button"); open.className = "open"; open.textContent = c.title || t("untitled");
+    open.onclick = () => openChat(c.id);
+    const del = document.createElement("button"); del.className = "del"; del.textContent = "✕"; del.title = "Delete";
+    del.onclick = () => { chats = chats.filter(x => x.id !== c.id); save(); if (current && current.id === c.id) newChat(); else renderHistory(); };
+    item.append(open, del); h.append(item);
+  }
+}
+function newChat() {
+  if (controller) controller.abort();
+  current = null; $("chat").replaceChildren(); document.body.classList.add("empty");
+  $("convTitle").textContent = ""; renderHistory(); $("input").focus();
+}
+function openChat(id) {
+  if (controller) controller.abort();
+  current = chats.find(c => c.id === id); $("chat").replaceChildren();
+  for (const m of current.messages) addMessage(m.role, m.content, m.model);
+  document.body.classList.remove("empty"); $("convTitle").textContent = current.title; renderHistory();
+}
+$("newChat").onclick = newChat;
+
+// ---------- Messages ----------
+function addMessage(role, text, model) {
+  const d = document.createElement("div");
+  if (role === "user") {
+    d.className = "msg user"; d.innerHTML = '<div class="bubble"></div>'; d.firstChild.textContent = text;
+  } else {
+    d.className = "msg bot";
+    d.innerHTML = '<div class="who"><div class="logo">E</div><span></span></div><div class="text"></div>';
+    d.querySelector(".who span").textContent = modelLabel(model);
+    d.querySelector(".text").textContent = text;
+  }
+  $("chat").append(d); $("scroll").scrollTop = $("scroll").scrollHeight;
+  return d.querySelector(".text");
+}
+
+// ---------- Send button: arrow (send) or square (stop) ----------
+const ICON_SEND = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+const ICON_STOP = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>';
+function setBusy(busy) {
+  $("send").innerHTML = busy ? ICON_STOP : ICON_SEND;
+  $("send").disabled = !busy && !$("input").value.trim();
+  $("send").type = busy ? "button" : "submit";
+  $("send").onclick = busy ? () => controller && controller.abort() : null;
+}
+$("input").addEventListener("input", () => {
+  const i = $("input"); i.style.height = "auto"; i.style.height = i.scrollHeight + "px";
+  if (!controller) $("send").disabled = !i.value.trim();
+});
+$("input").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); }
+});
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const text = $("input").value.trim();
+  if (!text || controller) return;
+  $("input").value = ""; $("input").style.height = "auto";
+
+  if (!current) {
+    current = { id: Date.now().toString(36), title: text.slice(0, 40), messages: [] };
+    chats.unshift(current);
+  }
+  document.body.classList.remove("empty"); $("convTitle").textContent = current.title;
+  current.messages.push({ role: "user", content: text }); save(); renderHistory();
+  addMessage("user", text);
+
+  const model = modelId;
+  const out = addMessage("assistant", "", model);
+  controller = new AbortController(); setBusy(true);
+  let reply = "";
+  try {
+    const res = await fetch("/api/generate", {
+      method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal,
+      body: JSON.stringify({ model, messages: current.messages.map(({ role, content }) => ({ role, content })), max_new_tokens: 100 }),
+    });
+    if (!res.ok) throw new Error(res.status + " " + (await res.text()));
+    const reader = res.body.getReader(), dec = new TextDecoder();
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      reply += dec.decode(value, { stream: true });
+      out.textContent = reply; $("scroll").scrollTop = $("scroll").scrollHeight;
+    }
+  } catch (err) {
+    if (err.name !== "AbortError") { const s = document.createElement("span"); s.className = "err"; s.textContent = t("error") + err.message; out.append(s); }
+  }
+  current.messages.push({ role: "assistant", content: reply, model }); save();
+  controller = null; setBusy(false);
+};
+
+$("closeSide").onclick = () => document.body.classList.add("side-closed");
+$("openSide").onclick = () => document.body.classList.remove("side-closed");
+
+setBusy(false);
+applyLang();
+</script>
+</body>
+</html>
