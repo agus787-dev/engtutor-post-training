@@ -38,12 +38,17 @@ def encode(tok, ex, max_len):
     """Chat template text; labels = -100 for the question part, so loss is computed only on the answer.
 
     <|im_start|>user ... <|im_end|> <|im_start|>assistant   -> masked (-100)
-    answer text <|im_end|>                                   -> trained (the model learns to answer AND to stop)
+    answer text <|endoftext|>                                            -> trained (answer AND stop)
+
+    Why <|endoftext|> and not <|im_end|>: in the BASE model <|im_end|> was never trained (its embedding is
+    weak and like many unused tokens). LoRA does not change embeddings, so the model cannot learn to pick
+    <|im_end|> and writes random tokens instead (first run: 'FilterWhere', '겁'). <|endoftext|> was trained
+    in pretraining, so the model can learn to stop with it.
     """
     user, assistant = ex["messages"]
     prompt = tok.apply_chat_template([user], tokenize=False, add_generation_prompt=True)
     prompt_ids = tok(prompt, add_special_tokens=False)["input_ids"]
-    answer_ids = tok(assistant["content"] + "<|im_end|>", add_special_tokens=False)["input_ids"]
+    answer_ids = tok(assistant["content"], add_special_tokens=False)["input_ids"] + [tok.eos_token_id]
     ids = (prompt_ids + answer_ids)[:max_len]
     labels = ([-100] * len(prompt_ids) + answer_ids)[:max_len]
     return ids, labels

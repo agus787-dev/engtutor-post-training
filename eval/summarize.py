@@ -12,8 +12,10 @@ OUT = HERE.parent / "results"
 # Table columns: (result file name, title). When a new model is trained, add it here.
 MODELS = [
     ("base", "Base 0.5B"),
-    ("sft-lora", "SFT LoRA (Mac)"),
-    ("sft-qlora", "SFT QLoRA (Kaggle)"),
+    ("sft-lora-imend", "LoRA v1 (im_end bug)"),
+    ("sft-qlora-imend", "QLoRA v1 (im_end bug)"),
+    ("sft-lora", "SFT LoRA"),
+    ("sft-qlora", "SFT QLoRA"),
 ]
 TASKS = [("word", "Word meaning"), ("grammar", "Grammar"), ("translation", "Translation"),
          ("example", "Example sentences"), ("list", "Word lists"), ("fix", "Fix a mistake"),
