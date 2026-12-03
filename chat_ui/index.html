@@ -163,6 +163,7 @@ const T = {
     welcomeSub: "Your English tutor. Ask about words, grammar or translation.",
     placeholder: "Ask EngTutor…", morning: "Good morning", afternoon: "Good afternoon", evening: "Good evening",
     hintBase: "Base model: it only continues your text (next-token prediction), it does not answer like an assistant.",
+    hintSft: "Trained with SFT: it answers one question at a time (earlier messages are not used).",
     untitled: "New chat", error: "Error: ",
   },
   uz: {
@@ -170,6 +171,7 @@ const T = {
     welcomeSub: "Ingliz tili bo‘yicha yordamchingiz. So‘z, grammatika yoki tarjima haqida so‘rang.",
     placeholder: "EngTutor’dan so‘rang…", morning: "Xayrli tong", afternoon: "Xayrli kun", evening: "Xayrli kech",
     hintBase: "Base model: u faqat matningizni davom ettiradi (keyingi token bashorati), yordamchi kabi javob bermaydi.",
+    hintSft: "SFT bilan o‘qitilgan: har safar bitta savolga javob beradi (oldingi xabarlar ishlatilmaydi).",
     untitled: "Yangi suhbat", error: "Xato: ",
   },
 };
@@ -227,7 +229,7 @@ async function checkServer() {
 function renderPicker() {
   const m = models.find(m => m.id === modelId);
   $("pickerLabel").textContent = m ? m.label : "…";
-  $("hint").textContent = m && m.pretrained ? t("hintBase") : "";
+  $("hint").textContent = !m ? "" : m.pretrained ? t("hintBase") : t("hintSft");
   const menu = $("menu"); menu.replaceChildren();
   let group = null;
   for (const m of models) {

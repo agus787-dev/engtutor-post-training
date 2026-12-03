@@ -295,3 +295,20 @@ certificate is illegal.").
 **Next ideas:** a bigger base model (Qwen2.5-1.5B; the teacher went 32 → 44 with it), more word and
 translation data, separate "Bilmayman" and refusal examples more clearly, a stricter eval (check the
 list topic, language and clean ending).
+
+## Step 8. Trained models in the chat UI
+`chat_ui/server.py` now lists three models in the model picker: **Base 0.5B (6/70)**, **SFT + LoRA
+(34/70)** and **SFT + QLoRA (32/70)**. A trained model appears when its adapter folder exists in
+`chat_ui/adapters/`.
+
+- The base model is loaded once (float16 on the Mac GPU); the LoRA adapters (~35 MB each) are
+  attached on top of it and switched per request. Base model = adapters switched off.
+- Base model: the last message as raw text. Trained models: the last message in the chat template
+  (they were trained on single question → answer examples); generation stops at `<|endoftext|>`.
+- The QLoRA adapter runs on the normal float16 base on the Mac (4-bit needs an NVIDIA GPU), like the
+  teacher's.
+
+Same question to all three: "Xatoni tuzat: She go to school every day."
+- **Base:** a Chinese multiple-choice test question.
+- **SFT + LoRA:** "To‘g‘risi: She goes to school every day. 'She' bilan Present Simple'da fe’l o‘zgaradi: go → goes."
+- **SFT + QLoRA:** "To‘g‘risi: She goes to school every day. 'She' bilan Present Simple'da fe’l o‘zgaradi."
