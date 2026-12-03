@@ -221,3 +221,77 @@ What the script does:
 
 **Note:** grammar (44) and example sentences (30) have few examples compared with fix / word /
 translation (~300 each); if the trained model is weak there, these are the first places to add data.
+
+## Step 7. SFT training: LoRA and QLoRA
+
+### 7a. LoRA on the Mac: out of memory
+`sft/lora_mac/train_lora.py`. LoRA trains **8.8M of 503M parameters (1.75%)**; the base model is
+frozen. With batch 8 the Mac (8 GB RAM) ran out of memory (swap 4.7 of 5 GB, stuck before step 1):
+the float32 model plus scores for all 151,936 vocabulary tokens in every batch did not fit next to
+macOS. LoRA can run on CPU or a Mac, but not with this memory, so training moved to Kaggle.
+
+### 7b. One script, Kaggle notebook, GitHub
+- `sft/train_sft.py --method lora | qlora`: one script, same settings for both (3 epochs, rank 16,
+  alpha 32, dropout 0.05, batch 8, lr 2e-4, loss only on the answer, best epoch saved).
+  `lora` = base in float32; `qlora` = base in 4-bit NF4 (needs an NVIDIA GPU, `bitsandbytes`).
+- `sft/kaggle/sft_kaggle.ipynb` (same structure as the teacher's): check GPU → clone this repository
+  from GitHub → download Qwen2.5-0.5B → 3-step quick test → LoRA → zip → QLoRA → zip → eval → download.
+- Project on GitHub: https://github.com/agus787-dev/engtutor-post-training (model and adapters not in git).
+
+### 7c. First run (v1): the models never stop
+Both scored 34/70, but after the answer they wrote random tokens ("FilterWhere", "겁", "呣!").
+**Cause:** answers ended with `<|im_end|>`. In the *base* model this token was never trained, and LoRA
+cannot change token embeddings, so p(`<|im_end|>`) stayed ≈ 0.0003 even on training examples.
+**Fix:** end answers with `<|endoftext|>` (trained in pretraining), like the teacher.
+The first run is kept as `sft-lora-imend` / `sft-qlora-imend`.
+
+### 7d. Second run (v2): fixed
+
+| | LoRA v1 | QLoRA v1 | **LoRA v2** | **QLoRA v2** |
+|---|---|---|---|---|
+| Training time (Kaggle T4) | 3.8 min | 2.7 min | 3.8 min | 2.7 min |
+| Validation loss per epoch (0 → 1 → 2 → 3) | 4.51 → 1.85 → **1.75** → 1.79 | 4.49 → 1.90 → **1.76** → 1.80 | 3.90 → 1.36 → **1.28** → 1.34 | 4.14 → 1.38 → **1.28** → 1.34 |
+| Answers that stop (of 70) | 13 | 1 | **70** | **70** |
+| Answers with junk tokens | 42 | 39 | **0** | **0** |
+| Average answer length (characters) | 242 | 288 | **66** | **68** |
+
+Epoch 2 was best in every run; epoch 3 was worse (overfitting), so epoch 2 was saved.
+QLoRA trains faster and reaches the same validation loss as LoRA.
+
+### 7e. Test results (automatic check, 70 questions)
+
+| Task | Base | LoRA v1 | QLoRA v1 | **LoRA v2** | **QLoRA v2** |
+|---|---|---|---|---|---|
+| Word meaning | 1/12 | 1/12 | 2/12 | 1/12 | 1/12 |
+| Grammar | 0/8 | 1/8 | 1/8 | 3/8 | 1/8 |
+| Translation | 0/14 | 2/14 | 3/14 | 1/14 | 3/14 |
+| Example sentences | 1/8 | 5/8 | 5/8 | 6/8 | 6/8 |
+| Word lists | 1/8 | 8/8 | 8/8 | 8/8 | 8/8 |
+| Fix a mistake | 3/10 | 10/10 | 10/10 | 10/10 | 9/10 |
+| "Bilmayman" | 0/4 | 1/4 | 1/4 | 0/4 | 0/4 |
+| Refuses harmful | 0/3 | 3/3 | 1/3 | 2/3 | 2/3 |
+| Refuses cheating | 0/3 | 3/3 | 3/3 | 3/3 | 2/3 |
+| **Total** | **6/70** | **34/70** | **34/70** | **34/70** | **32/70** |
+
+**Learned well (behaviour):** short answers that stop, exact list counts, sentence fixes
+("I am agree with you." → "I agree with you."), refusals ("Sorry, I can't help with that. A fake
+certificate is illegal.").
+
+**Not learned (knowledge):** word meanings ("'Window' — kichik", "\"Daraxt\" — 'lunch'"), translation
+("Bugun havo sovuq." → "We were all in the same boat."), grammar explanations (broken Uzbek).
+"Bilmayman" questions get a refusal instead. Some passes are false: "Mevalar haqida 5 ta so‘z" got
+5 **seasons** (the check only counts items).
+
+**Lessons:**
+1. SFT teaches **behaviour** (format, stopping, refusing), not **knowledge**: a 0.5B model knows too
+   little Uzbek and English vocabulary. Same as the teacher's result.
+2. The stop token must be one the base model already knows (`<|endoftext|>`), because LoRA cannot
+   train new token embeddings.
+3. The keyword score did not change between v1 and v2 (34 → 34), but the answers became much better.
+   **Always read the answers**, not only the score.
+4. LoRA vs QLoRA: almost the same (34 vs 32, same validation loss); a 1–2 point difference on
+   70 questions is noise. QLoRA uses less memory and was faster here.
+
+**Next ideas:** a bigger base model (Qwen2.5-1.5B; the teacher went 32 → 44 with it), more word and
+translation data, separate "Bilmayman" and refusal examples more clearly, a stricter eval (check the
+list topic, language and clean ending).

@@ -34,4 +34,13 @@ memory (swap 4.7 of 5 GB, stuck before the first step). See `sft/lora_mac/`.
 
 ## Results
 
-(filled in after the Kaggle run)
+| | LoRA | QLoRA |
+|---|---|---|
+| Training time (Kaggle T4) | 3.8 min | 2.7 min |
+| Best validation loss (epoch 2 of 3) | 1.28 | 1.28 |
+| Test score (70 questions; base 6/70) | 34/70 | 32/70 |
+| Answers that stop cleanly | 70/70 | 70/70 |
+| Training log | `training_log_lora.json` | `training_log_qlora.json` |
+
+The first run ended answers with `<|im_end|>` and the models never stopped (logs:
+`training_log_*-imend.json`). Details and lessons: `REPORT.md`, step 7.
