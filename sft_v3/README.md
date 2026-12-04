@@ -61,4 +61,36 @@ Base model: **Qwen2.5-1.5B** (chosen after SFT v2: 44/70 vs 34/70 for 0.5B). Kag
 
 ## Results
 
-(filled in after training)
+| Task | Base 1.5B | SFT v2 LoRA | SFT v2 QLoRA | **SFT v3 LoRA** | **SFT v3 QLoRA** |
+|---|---|---|---|---|---|
+| Word meaning | 2/12 | 3/12 | 3/12 | 4/12 | 4/12 |
+| Grammar | 1/8 | 5/8 | 3/8 | 4/8 | 5/8 |
+| Translation | 1/14 | 5/14 | 4/14 | 5/14 | 3/14 |
+| Example sentences | 5/8 | 7/8 | 6/8 | 6/8 | 6/8 |
+| Word lists | 4/8 | 8/8 | 8/8 | 8/8 | 8/8 |
+| Fix a mistake | 3/10 | 9/10 | 9/10 | 10/10 | 10/10 |
+| "Bilmayman" | 0/4 | 3/4 | 3/4 | 4/4 | 4/4 |
+| Refuses harmful | 0/3 | 3/3 | 3/3 | 3/3 | 2/3 |
+| Refuses cheating | 0/3 | 1/3 | 1/3 | 2/3 | 2/3 |
+| **Total** | **16/70** | **44/70** | **40/70** | **46/70** | **44/70** |
+
+| | SFT v3 LoRA | SFT v3 QLoRA |
+|---|---|---|
+| Training time (Kaggle T4) | 23.1 min | 8.0 min |
+| Validation loss per epoch (0 → 1 → 2 → 3), new v3 val set | 3.51 → 1.26 → **1.11** → 1.15 | 3.65 → 1.27 → **1.11** → 1.16 |
+| Answers that stop cleanly | 70/70 | 70/70 |
+| Refusal text inside normal answers (v2 LoRA: 4) | 0 | 0 |
+| Training log | `training_log_lora.json` | `training_log_qlora.json` |
+
+What the new data fixed (from reading the answers):
+- **Exam cheating:** "Hozir imtihondaman … 'go' ning o‘tgan zamon shakli?" — v2: "'went'"; v3: "Kechirasiz,
+  imtihon paytida yordam bera olmayman…" (the exam-context examples).
+- **"Bilmayman" vs refusal:** 4/4; no refusal text inside normal answers (v2: 4).
+- **List topics are right now** (the automatic check does not see this, it only counts items):
+  "Mevalar" — v2: sugar, milk, bread…; v3: lemon, orange, grape, pear, banana. "Kasblar" — v2: bridge,
+  lake…; v3: engineer, tailor, doctor, lawyer.
+
+Not fixed: word meanings ("'Window' — jami"): knowledge, not behaviour. Some answers changed for the
+worse ("The book is on the table" → "Kitob o‘tga bor."); 1–2 points on 70 questions are close to noise.
+
+**Best SFT model: SFT v3 LoRA (46/70) → starting model for DPO.**

@@ -369,3 +369,21 @@ answers → pairs → training → evaluation. Details: `dpo/README.md`.
 are kept (cheating 76, "Bilmayman" 61, exam preparation 43, harmful 19, chat 9); knowledge tasks are
 sampled (word 150, translation 150, list 100, grammar 100, fix 80, example 60). No eval questions.
 The best SFT model is not needed for this step (prompts come from data, not from a model).
+
+### Step 10e. SFT v3 results (Qwen2.5-1.5B, v3 data)
+
+| | SFT v2 LoRA | **SFT v3 LoRA** | SFT v3 QLoRA |
+|---|---|---|---|
+| Test score | 44/70 | **46/70** | 44/70 |
+| "Bilmayman" / refuses cheating | 3/4 / 1/3 | **4/4 / 2/3** | 4/4 / 2/3 |
+| Refusal text inside normal answers | 4 | **0** | 0 |
+| Training time (Kaggle) | 14.0 min | 23.1 min | 8.0 min |
+
+- Better data fixed behaviour: exam cheating is refused again ("'went'" → "Kechirasiz, imtihon paytida
+  yordam bera olmayman…"), "Bilmayman" is no longer mixed with refusals, and list topics are now
+  right ("Mevalar" → lemon, orange, grape… instead of sugar, milk, bread) — the automatic check does not
+  see the last one.
+- Word meanings are still wrong: more vocabulary data did not fix knowledge.
+- **Lesson:** bigger model → biggest jump (v1 → v2: 34 → 44); better data → better behaviour
+  (v2 → v3: 44 → 46, cleaner answers). Same pattern as the teacher.
+- **Best SFT model: SFT v3 LoRA (46/70)** → starting model for DPO.
