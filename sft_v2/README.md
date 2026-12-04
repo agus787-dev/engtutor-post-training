@@ -9,7 +9,7 @@ the effect of model size only. (The teacher did the same: v2 = bigger model, v3 
 | Base model | Qwen2.5-0.5B | **Qwen2.5-1.5B** |
 | Data | 1,114 train / 59 val | same |
 | Settings | 3 epochs, rank 16, alpha 32, batch 8, lr 2e-4, best epoch saved | same |
-| Stop token | `<|endoftext|>` | same |
+| Stop token | `<\|endoftext\|>` (fixed run of v1) | same |
 | LoRA base precision | float32 | float32 + gradient checkpointing (saves GPU memory) |
 | QLoRA base precision | 4-bit NF4 | 4-bit NF4 |
 | Adapters | `sft-lora`, `sft-qlora` | `sft-lora-1.5b`, `sft-qlora-1.5b` |
