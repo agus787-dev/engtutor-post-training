@@ -3,7 +3,9 @@
 Run:  python3 chat_ui/server.py   ->   http://127.0.0.1:8472
 
 Models: the pretrained base model (Qwen2.5-0.5B) and the SFT adapters trained on Kaggle
-(chat_ui/adapters/<id>/). The base model is loaded once; adapters are attached on top of it.
+(chat_ui/adapters/<id>/). Each base model is loaded once; adapters are attached on top of it.
+Qwen2.5-0.5B is loaded at start; Qwen2.5-1.5B (~3 GB) only when one of its models is first used,
+and only if the folder Qwen2.5-1.5B/ exists.
 """
 import threading
 from pathlib import Path
@@ -17,18 +19,22 @@ from transformers import (AutoModelForCausalLM, AutoTokenizer, StoppingCriteria,
                           StoppingCriteriaList, TextIteratorStreamer)
 
 HERE = Path(__file__).parent
-BASE_PATH = HERE.parent / "Qwen2.5-0.5B"
+BASES = {"0.5b": HERE.parent / "Qwen2.5-0.5B", "1.5b": HERE.parent / "Qwen2.5-1.5B"}
 ADAPTERS = HERE / "adapters"   # adapters/<id>/adapter_config.json must exist for a trained model
 
 # Models shown in the model picker. "pretrained" = base model without post-training.
 # Scores = automatic check on the 70 test questions (results/per_task_scores.md).
 MODELS = [
-    {"id": "base", "group": "Qwen2.5-0.5B", "label": "Base 0.5B (Pretrained)", "pretrained": True,
+    {"id": "base", "base": "0.5b", "group": "Qwen2.5-0.5B", "label": "Base 0.5B (Pretrained)", "pretrained": True,
      "desc": "Faqat keyingi so‘zni bashorat qiladi · 6/70", "desc_en": "Only predicts the next word · 6/70"},
-    {"id": "sft-lora", "group": "SFT (trained on Kaggle)", "label": "SFT + LoRA", "pretrained": False,
+    {"id": "sft-lora", "base": "0.5b", "group": "Qwen2.5-0.5B", "label": "SFT v1 + LoRA", "pretrained": False,
      "desc": "To‘liq aniqlikdagi base ustida LoRA · 34/70", "desc_en": "LoRA on a full-precision base · 34/70"},
-    {"id": "sft-qlora", "group": "SFT (trained on Kaggle)", "label": "SFT + QLoRA", "pretrained": False,
+    {"id": "sft-qlora", "base": "0.5b", "group": "Qwen2.5-0.5B", "label": "SFT v1 + QLoRA", "pretrained": False,
      "desc": "4-bit base ustida LoRA · 32/70", "desc_en": "LoRA trained on a 4-bit base · 32/70"},
+    {"id": "sft-lora-v3", "base": "1.5b", "group": "Qwen2.5-1.5B, v3 data", "label": "SFT v3 + LoRA (best)",
+     "pretrained": False, "desc": "1.5B, yangi data · 46/70", "desc_en": "1.5B, new data · 46/70"},
+    {"id": "sft-qlora-v3", "base": "1.5b", "group": "Qwen2.5-1.5B, v3 data", "label": "SFT v3 + QLoRA",
+     "pretrained": False, "desc": "1.5B, yangi data, 4-bit base ustida · 44/70", "desc_en": "1.5B, new data, 4-bit base · 44/70"},
 ]
 BY_ID = {m["id"]: m for m in MODELS}
 
@@ -40,30 +46,45 @@ elif torch.cuda.is_available():
 else:
     device, dtype = "cpu", torch.float32   # float16 does not work well on CPU
 
-print("Loading model:", BASE_PATH)
-tok = AutoTokenizer.from_pretrained(BASE_PATH)
+
+class Base:
+    """One base model and the adapters attached to it (adapters are loaded on first use)."""
+
+    def __init__(self, path):
+        print("Loading model:", path)
+        self.model = AutoModelForCausalLM.from_pretrained(path, dtype=dtype).to(device).eval()
+        self.peft = None
+
+    def use_adapter(self, model_id):
+        """Attach the adapter (loaded once) and make it the active one."""
+        from peft import PeftModel
+        if self.peft is None:
+            self.peft = PeftModel.from_pretrained(self.model, ADAPTERS / model_id, adapter_name=model_id).eval()
+        elif model_id not in self.peft.peft_config:
+            self.peft.load_adapter(ADAPTERS / model_id, adapter_name=model_id)
+        self.peft.set_adapter(model_id)
+        return self.peft
+
+
+tok = AutoTokenizer.from_pretrained(BASES["0.5b"])   # the same tokenizer for 0.5B and 1.5B
 tok.pad_token = tok.pad_token or tok.eos_token
-model = AutoModelForCausalLM.from_pretrained(BASE_PATH, dtype=dtype).to(device).eval()
+bases = {"0.5b": Base(BASES["0.5b"])}   # 1.5B is loaded only when one of its models is used (~3 GB)
 print("Ready on", device, "->", "http://127.0.0.1:8472")
 
-gen_lock = threading.Lock()   # one generation at a time (and one adapter switch)
-peft_model = None             # created when a trained model is used for the first time
+gen_lock = threading.Lock()   # one generation at a time (and one model load / adapter switch)
+
+
+def get_base(key):
+    if key not in bases:
+        bases[key] = Base(BASES[key])
+    return bases[key]
 
 
 def is_available(model_id):
-    return BY_ID[model_id]["pretrained"] or (ADAPTERS / model_id / "adapter_config.json").exists()
-
-
-def use_adapter(model_id):
-    """Attach the adapter (loaded once) and make it the active one."""
-    global peft_model
-    from peft import PeftModel
-    if peft_model is None:
-        peft_model = PeftModel.from_pretrained(model, ADAPTERS / model_id, adapter_name=model_id).eval()
-    elif model_id not in peft_model.peft_config:
-        peft_model.load_adapter(ADAPTERS / model_id, adapter_name=model_id)
-    peft_model.set_adapter(model_id)
-    return peft_model
+    m = BY_ID[model_id]
+    if not (BASES[m["base"]] / "config.json").exists():   # base model not downloaded yet
+        return False
+    return m["pretrained"] or (ADAPTERS / model_id / "adapter_config.json").exists()
 
 
 class StopOnEvent(StoppingCriteria):
@@ -126,15 +147,16 @@ def generate(req: GenerateRequest):
     def run():
         with gen_lock:
             try:
+                b = get_base(BY_ID[req.model]["base"])   # 1.5B is loaded here the first time
                 inp = tok(prompt, return_tensors="pt").to(device)
                 with torch.no_grad():
                     if not pretrained:
-                        use_adapter(req.model).generate(**inp, **kwargs)
-                    elif peft_model is not None:
-                        with peft_model.disable_adapter():   # base model = adapters switched off
-                            peft_model.generate(**inp, **kwargs)
+                        b.use_adapter(req.model).generate(**inp, **kwargs)
+                    elif b.peft is not None:
+                        with b.peft.disable_adapter():   # base model = adapters switched off
+                            b.peft.generate(**inp, **kwargs)
                     else:
-                        model.generate(**inp, **kwargs)
+                        b.model.generate(**inp, **kwargs)
             except Exception as e:
                 print("Generation error:", repr(e))
                 streamer.end()   # so the browser does not wait forever
