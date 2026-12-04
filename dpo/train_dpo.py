@@ -6,7 +6,7 @@
   DPO loss  = -log sigmoid( beta * [ (log pi - log pi_ref)(chosen) - (log pi - log pi_ref)(rejected) ] )
               -> the chosen answer becomes more likely than the rejected one, compared with the reference.
   SFT loss  = average -log pi(chosen) per token, added with --sft-weight, so the chosen answer itself does
-              not become less likely (the teacher's DPO v1 problem).
+              not become less likely (a known DPO problem: both answers are pushed down).
 Before training the validation DPO loss must be 0.693 (= ln 2), because policy and reference are identical.
 
 Run:  python3 dpo/train_dpo.py --base Qwen2.5-1.5B --adapter sft-lora-v3 --out sft-lora-v3-dpo --grad-ckpt

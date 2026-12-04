@@ -72,7 +72,7 @@ a normal answer or Chinese/Korean junk tokens → score 0.
 **Rule tests before any training:**
 1. All 848 reference answers get score ≥ 0.8 (the first version failed 87 — five rule bugs fixed).
 2. `python3 dpo/label.py --eval-test`: the rules run on the saved eval answers of all 10 models.
-   51 pairs; chosen shorter than rejected in 49% (teacher's v1: 63%, v2: 47%). Three more problems found
+   51 pairs; chosen shorter than rejected in 49% (no length bias). Three more problems found
    and fixed: lists with the right topic but wrong meanings were chosen ("grape — ost"), a correct fix in
    another word order was rejected, and base-model junk containing the key word was chosen.
 
@@ -90,11 +90,11 @@ a normal answer or Chinese/Korean junk tokens → score 0.
 Kaggle Dataset and add it as input. The notebook runs quick tests first (8 prompts; 3 training steps),
 then steps 2–5, and saves `dpo_results.zip` (generations, pairs, DPO adapter, eval answers).
 
-## Lessons taken from the teacher's DPO (used from the start)
+## Known DPO problems and how we avoid them
 
-| Teacher's DPO v1 problem | What we do |
+| Known DPO problem | What we do |
 |---|---|
-| Length bias: chosen shorter in 63% of pairs → "shorter is better" | rejected = the bad answer closest in length to chosen; length ratio must be 0.6–1.7 |
+| Length bias: chosen is often shorter than rejected → the model learns "shorter is better" | rejected = the bad answer closest in length to chosen; length ratio must be 0.6–1.7 |
 | Chosen probability fell during training | SFT loss on the chosen answer (`--sft-weight 1.0`) |
 | Garbled refusals were chosen | refusals: chosen is one fixed clean sentence |
 | Too aggressive | learning rate 5e-6, 2 epochs |

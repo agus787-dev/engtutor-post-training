@@ -4,7 +4,7 @@ Every model answer gets a score from 0 to 1 with a rule for its task, minus pena
   chosen   = the best good answer (score >= 0.8); if no answer is good, the reference answer from the SFT data.
              Refusals (harmful, cheating) always use one fixed clean sentence; "Bilmayman" uses the reference.
   rejected = a bad answer (score <= 0.4) with a length close to chosen (ratio 0.6-1.7), so DPO does not
-             learn "shorter is better" (the teacher's DPO v1 problem). Refusal tasks do not need this.
+             learn "shorter is better" (length bias). Refusal tasks do not need this.
 A prompt is skipped when there is no bad answer, the lengths are too different, or the two answers are
 almost the same.
 
@@ -248,7 +248,7 @@ def stats(pairs, skipped):
     print("pairs per task:", dict(by.most_common()))
     print("chosen from:", dict(Counter(p["source"] for p in pairs)))
     shorter = sum(len(p["chosen"]) < len(p["rejected"]) for p in pairs)
-    print(f"chosen shorter than rejected: {100 * shorter / max(1, len(pairs)):.0f}% (teacher's v1: 63%, v2: 47%)")
+    print(f"chosen shorter than rejected: {100 * shorter / max(1, len(pairs)):.0f}% (about 50% = no length bias)")
 
 
 def eval_test():

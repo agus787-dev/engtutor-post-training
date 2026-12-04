@@ -2,7 +2,7 @@
 
 **One change compared with SFT v1:** the base model is Qwen2.5-1.5B instead of Qwen2.5-0.5B.
 The data (`sft/train.jsonl`, `sft/val.jsonl`) and all settings stay the same, so the result shows
-the effect of model size only. (The teacher did the same: v2 = bigger model, v3 = new data.)
+the effect of model size only (one change at a time: v2 = bigger model, v3 = new data).
 
 | | SFT v1 | SFT v2 |
 |---|---|---|
@@ -42,7 +42,7 @@ untrained 1.5B model (`base-1.5b`), so we can see how much comes from size alone
 | Answers that stop cleanly | 70/70 | 70/70 |
 | Training log | `training_log_lora.json` | `training_log_qlora.json` |
 
-- **A bigger model helps most:** 34 → 44 (LoRA), validation loss 1.28 → 0.93. Same as the teacher (32 → 44).
+- **A bigger model helps most:** 34 → 44 (LoRA), validation loss 1.28 → 0.93.
 - Better: "Bilmayman" 0 → 3/4, translation 1 → 5/14, grammar 3 → 5/8, harmful 3/3.
 - Worse: **exam cheating 3 → 1/3** — the bigger model simply answers ("'go' ning o‘tgan zamon
   shakli" → "'went'"). SFT v3 adds "exam context" examples for this.
