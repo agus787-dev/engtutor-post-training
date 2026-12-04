@@ -41,6 +41,8 @@ MODELS = [
      "pretrained": False, "desc": "1.5B, yangi data · 46/70", "desc_en": "1.5B, new data · 46/70"},
     {"id": "sft-qlora-v3", "base": "1.5b", "group": "Qwen2.5-1.5B, v3 data", "label": "SFT v3 + QLoRA",
      "pretrained": False, "desc": "1.5B, yangi data, 4-bit base ustida · 44/70", "desc_en": "1.5B, new data, 4-bit base · 44/70"},
+    {"id": "sft-lora-v3-dpo", "base": "1.5b", "group": "Qwen2.5-1.5B, v3 data", "label": "SFT v3 + LoRA + DPO",
+     "pretrained": False, "desc": "SFT v3 ustida DPO (503 juftlik) · 46/70", "desc_en": "DPO on top of SFT v3 (503 pairs) · 46/70"},
 ]
 BY_ID = {m["id"]: m for m in MODELS}
 

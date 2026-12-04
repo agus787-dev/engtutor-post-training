@@ -418,3 +418,7 @@ The best SFT model is not needed for this step (prompts come from data, not from
   meanings through ("field — dalaq" passed because "dala" is inside "dalaq").
 - **Lesson:** DPO learned its pairs (accuracy 0.92) but did not change the test score: DPO can only
   strengthen behaviour the model already shows sometimes, and the quality of the pairs (rules) limits it.
+
+### Step 11d. DPO model in the chat UI
+"SFT v3 + LoRA + DPO · 46/70" was added to the model picker (group Qwen2.5-1.5B, v3 data), next to
+SFT v3 LoRA, so both can be compared in the chat. The DPO adapter is loaded on the same 1.5B base.
