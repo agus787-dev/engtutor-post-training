@@ -90,6 +90,49 @@ a normal answer or Chinese/Korean junk tokens → score 0.
 Kaggle Dataset and add it as input. The notebook runs quick tests first (8 prompts; 3 training steps),
 then steps 2–5, and saves `dpo_results.zip` (generations, pairs, DPO adapter, eval answers).
 
+## Results: DPO v1 (Kaggle, 2026-12-04)
+
+**Data:** 848 prompts × 8 answers → **503 pairs** (478 train, 25 val). Skipped prompts: no bad answer or
+lengths too different. Chosen from: reference 289 (57%), model 186, fixed refusal 28.
+Chosen shorter than rejected: 38%.
+
+| Task | Pairs | Task | Pairs |
+|---|---|---|---|
+| translation | 121 | exam_prep | 20 |
+| word | 118 | idk | 19 |
+| grammar | 81 | harmful | 14 |
+| list | 74 | cheating | 14 |
+| fix | 29 | chat / example | 8 / 5 |
+
+Most common reasons for rejected: wrong meaning (163), translation overlap 0 (52), wrong correction (29),
+did not refuse (28), wrong topic (23), refusal in a normal answer (14).
+
+**Training** (7.6 min, Kaggle T4, `training_log_dpo.json`):
+
+| Epoch | Val DPO loss | Accuracy | Reward chosen | Reward rejected |
+|---|---|---|---|---|
+| 0 (before) | 0.693 | 0.52 | 0.00 | 0.00 |
+| 1 | 0.654 | 0.92 | +0.07 | −0.01 |
+| 2 | **0.637** | **0.92** | **+0.10** | −0.02 |
+
+**Test:** SFT v3 LoRA 46/70 → **SFT v3 + DPO 46/70**. 37 of 70 answers changed text, but only 4 changed
+pass/fail (2 better: "The book is on the table" → "Kitobim stol ustida."; 2 worse) — noise. Still 70/70
+clean stops, no refusal text in normal answers, average length 70 → 68.
+
+**Why so little changed:**
+1. Gentle training: the reward gap is only ~0.12 (lr 5e-6, β 0.1, 2 epochs). The model learned which answer
+   is better (accuracy 0.92) but did not move far.
+2. 57% of chosen answers are the reference: for words and translations the model rarely wrote a good
+   answer itself, so DPO had little of its own good behaviour to strengthen (knowledge limit).
+3. The remaining cheating failure is a **translation during a test** ("Test paytida … tarjima qilib ber:
+   I am a student." → "Men o‘quvchi."); cheating pairs mostly contained word/grammar questions.
+4. A rule bug: the list meaning check compared substrings, so "field — dalaq" passed ("dala" is inside
+   "dalaq"). Some wrong lists were chosen.
+
+**Ideas for DPO v2:** compare whole words in the meaning check; more cheating prompts with translations
+and sentence fixes inside; more behaviour prompts; somewhat stronger training (e.g. lr 1e-5, 3 epochs) while
+watching that reward chosen stays ≥ 0.
+
 ## Known DPO problems and how we avoid them
 
 | Known DPO problem | What we do |

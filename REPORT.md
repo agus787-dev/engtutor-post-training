@@ -404,3 +404,17 @@ The best SFT model is not needed for this step (prompts come from data, not from
   adapter is uploaded once as a Kaggle Dataset (adapters are not in git).
 - **Lesson:** the rules decide what the model learns, so they are tested on real answers before training.
   Testing on the 8 GB Mac was not possible (memory full), so quick tests run on Kaggle first.
+
+### Step 11c. DPO v1 results (Kaggle)
+- **Data:** 848 prompts × 8 answers → **503 pairs** (478 train, 25 val); chosen from the reference in 57%,
+  from the model in 37%, a fixed refusal in 6%; chosen shorter than rejected in 38%.
+- **Training:** 7.6 min. Val DPO loss 0.693 → 0.654 → 0.637, accuracy 0.52 → 0.92, reward chosen +0.10
+  (it did not fall), reward rejected −0.02.
+- **Test:** SFT v3 LoRA 46/70 → **SFT v3 + DPO 46/70**. 37 of 70 answers changed text, only 4 changed
+  pass/fail (2 better, 2 worse) — no real change. Clean stops 70/70, no length bias (70 → 68 characters).
+- **Why:** gentle training (small reward gap); 57% of chosen answers were references because the model
+  rarely wrote good answers for words and translations (knowledge limit); the last cheating failure is a
+  translation asked during a test, which the cheating pairs hardly covered; a rule bug let some wrong list
+  meanings through ("field — dalaq" passed because "dala" is inside "dalaq").
+- **Lesson:** DPO learned its pairs (accuracy 0.92) but did not change the test score: DPO can only
+  strengthen behaviour the model already shows sometimes, and the quality of the pairs (rules) limits it.
