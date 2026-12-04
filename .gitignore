@@ -1,5 +1,6 @@
 # Base model (~1 GB): downloaded from Hugging Face (Qwen/Qwen2.5-0.5B), too big for git
 Qwen2.5-0.5B/
+Qwen2.5-1.5B/
 
 # Trained adapters: come from Kaggle (engtutor_results.zip), too big for git
 chat_ui/adapters/

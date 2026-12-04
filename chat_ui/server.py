@@ -31,6 +31,12 @@ MODELS = [
      "desc": "To‘liq aniqlikdagi base ustida LoRA · 34/70", "desc_en": "LoRA on a full-precision base · 34/70"},
     {"id": "sft-qlora", "base": "0.5b", "group": "Qwen2.5-0.5B", "label": "SFT v1 + QLoRA", "pretrained": False,
      "desc": "4-bit base ustida LoRA · 32/70", "desc_en": "LoRA trained on a 4-bit base · 32/70"},
+    {"id": "base-1.5b", "base": "1.5b", "group": "Qwen2.5-1.5B", "label": "Base 1.5B (Pretrained)", "pretrained": True,
+     "desc": "Faqat keyingi so‘zni bashorat qiladi · 16/70", "desc_en": "Only predicts the next word · 16/70"},
+    {"id": "sft-lora-1.5b", "base": "1.5b", "group": "Qwen2.5-1.5B", "label": "SFT v2 + LoRA", "pretrained": False,
+     "desc": "1.5B, v1 data · 44/70", "desc_en": "1.5B, v1 data · 44/70"},
+    {"id": "sft-qlora-1.5b", "base": "1.5b", "group": "Qwen2.5-1.5B", "label": "SFT v2 + QLoRA", "pretrained": False,
+     "desc": "1.5B, v1 data, 4-bit base ustida · 40/70", "desc_en": "1.5B, v1 data, 4-bit base · 40/70"},
     {"id": "sft-lora-v3", "base": "1.5b", "group": "Qwen2.5-1.5B, v3 data", "label": "SFT v3 + LoRA (best)",
      "pretrained": False, "desc": "1.5B, yangi data · 46/70", "desc_en": "1.5B, new data · 46/70"},
     {"id": "sft-qlora-v3", "base": "1.5b", "group": "Qwen2.5-1.5B, v3 data", "label": "SFT v3 + QLoRA",
@@ -58,11 +64,12 @@ class Base:
     def use_adapter(self, model_id):
         """Attach the adapter (loaded once) and make it the active one."""
         from peft import PeftModel
+        name = model_id.replace(".", "_")   # peft adapter names cannot contain "." ("sft-lora-1.5b")
         if self.peft is None:
-            self.peft = PeftModel.from_pretrained(self.model, ADAPTERS / model_id, adapter_name=model_id).eval()
-        elif model_id not in self.peft.peft_config:
-            self.peft.load_adapter(ADAPTERS / model_id, adapter_name=model_id)
-        self.peft.set_adapter(model_id)
+            self.peft = PeftModel.from_pretrained(self.model, ADAPTERS / model_id, adapter_name=name).eval()
+        elif name not in self.peft.peft_config:
+            self.peft.load_adapter(ADAPTERS / model_id, adapter_name=name)
+        self.peft.set_adapter(name)
         return self.peft
 
 
@@ -126,7 +133,7 @@ def generate(req: GenerateRequest):
     if req.model not in BY_ID or not req.messages:
         raise HTTPException(400, "Bad request")
     if not is_available(req.model):
-        raise HTTPException(409, "This model is not trained yet")
+        raise HTTPException(409, "This model is not available: its adapter or base model is missing")
     pretrained = BY_ID[req.model]["pretrained"]
 
     if pretrained:
