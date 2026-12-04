@@ -56,7 +56,8 @@ comparable with v1 and v2; the validation set is new, so validation loss is not.
 python3 sft_v3/build_v3.py      # -> sft_v3/data/train.jsonl, val.jsonl
 python3 sft/train_sft.py --method lora --data sft_v3/data --base <base model> --out <name>
 ```
-The Kaggle notebook is written after the v2 results (base model chosen then).
+Base model: **Qwen2.5-1.5B** (chosen after SFT v2: 44/70 vs 34/70 for 0.5B). Kaggle notebook:
+`sft_v3/sft_v3_kaggle.ipynb` (adapters `sft-lora-v3`, `sft-qlora-v3`; download `sft_v3_results.zip`).
 
 ## Results
 

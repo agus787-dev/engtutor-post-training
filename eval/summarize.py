@@ -19,6 +19,8 @@ MODELS = [
     ("base-1.5b", "Base 1.5B"),
     ("sft-lora-1.5b", "SFT LoRA 1.5B"),
     ("sft-qlora-1.5b", "SFT QLoRA 1.5B"),
+    ("sft-lora-v3", "SFT LoRA 1.5B v3"),
+    ("sft-qlora-v3", "SFT QLoRA 1.5B v3"),
 ]
 TASKS = [("word", "Word meaning"), ("grammar", "Grammar"), ("translation", "Translation"),
          ("example", "Example sentences"), ("list", "Word lists"), ("fix", "Fix a mistake"),
