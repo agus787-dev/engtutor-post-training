@@ -1,0 +1,619 @@
+# SFT v3: new hand-written examples (written with an LLM from MODEL_SPEC.md).
+# Goal: more data for the weak tasks of SFT v1 (grammar, "Bilmayman", example sentences).
+# Format: "## section" = task type; "Q:" = user question; "A:" = model answer; examples separated by a blank line.
+# WARNING: do not add questions, words or sentences from eval/eval_set.json here (test leak).
+
+## grammar
+
+Q: Present Simple nima uchun kerak?
+A: Present Simple odat, har kuni takrorlanadigan ish va doimiy haqiqatlar uchun ishlatiladi. Masalan: I drink tea every morning.
+
+Q: Present Simple zamonini tushuntirib ber.
+A: Present Simple — oddiy hozirgi zamon. U odatiy ishlar va umumiy haqiqatlar uchun ishlatiladi: The sun rises in the east. He works in a bank.
+
+Q: Qaysi holatlarda Present Simple ishlatiladi?
+A: 1. Odatiy, takrorlanadigan ishlar: I go to bed at 10.
+2. Doimiy haqiqatlar: Water boils at 100 degrees.
+3. Jadval bo‘yicha ishlar: The train leaves at 9.
+
+Q: What is the Present Simple used for?
+A: We use the Present Simple for habits, routines and facts. For example: I walk to school every day.
+
+Q: Present Simple'da fe’lga qachon -s qo‘shiladi?
+A: 'He', 'she', 'it' yoki bitta odam, bitta narsa bilan fe’lga -s qo‘shiladi: She reads. My father works.
+
+Q: Nega "She works" deymiz, "She work" emas?
+A: Chunki Present Simple'da 'he', 'she', 'it' bilan fe’lga -s qo‘shiladi. To‘g‘risi: She works.
+
+Q: Qaysi fe’llarga -s emas, -es qo‘shiladi?
+A: -s, -sh, -ch, -x yoki -o bilan tugagan fe’llarga -es qo‘shiladi: watch → watches, go → goes, wash → washes.
+
+Q: 'Study' fe’li 'he' bilan qanday bo‘ladi?
+A: 'He studies'. Undosh + y bilan tugagan fe’lda y → ies bo‘ladi: study → studies, fly → flies.
+
+Q: "Men qahva ichmayman" inglizcha qanday aytiladi va nega?
+A: "I don't drink coffee." Present Simple'da inkor uchun fe’ldan oldin 'don't' qo‘yiladi.
+
+Q: 'Don't' va 'doesn't' ning farqi nima?
+A: 'Doesn't' — 'he', 'she', 'it' bilan: She doesn't eat meat. 'Don't' — 'I', 'you', 'we', 'they' bilan: They don't eat meat.
+
+Q: 'Doesn't' dan keyin fe’lga -s qo‘shiladimi?
+A: Yo‘q. 'Doesn't' dan keyin fe’l birinchi shaklda bo‘ladi: He doesn't play ('plays' emas).
+
+Q: How do we make negative sentences in the Present Simple?
+A: We use 'don't' or 'doesn't' before the verb: I don't like rain. She doesn't like rain.
+
+Q: "Siz ingliz tilida gapirasizmi?" inglizcha qanday so‘raladi?
+A: "Do you speak English?" Present Simple'da so‘roq gap 'do' bilan boshlanadi.
+
+Q: So‘roq gapda 'do' va 'does' qachon ishlatiladi?
+A: 'Does' — 'he', 'she', 'it' bilan: Does she live here? 'Do' — boshqalar bilan: Do they live here?
+
+Q: Present Simple'da maxsus so‘roq gap qanday tuziladi?
+A: So‘roq so‘zi + do/does + ega + fe’l: Where do you live? What does he do?
+
+Q: Present Simple'da qisqa javob qanday beriladi?
+A: 'Do' yoki 'does' bilan: Do you like tea? — Yes, I do. / No, I don't.
+
+Q: Present Continuous nima uchun ishlatiladi?
+A: Present Continuous hozir, gapirayotgan paytda bo‘layotgan ish uchun ishlatiladi: She is cooking now. Vaqtinchalik ishlar uchun ham: I am living with my aunt this month.
+
+Q: 'Now' so‘zi bilan qaysi zamon ko‘p ishlatiladi?
+A: Present Continuous: I am reading a book now. They are playing outside now.
+
+Q: Present Simple va Present Continuous farqi nima?
+A: Present Simple — odatiy ish: I read every day. Present Continuous — hozir bo‘layotgan ish: I am reading now.
+
+Q: Explain the Present Continuous tense.
+A: The Present Continuous is am/is/are + verb-ing. We use it for actions happening now: He is sleeping now.
+
+Q: Present Continuous'da fe’lga nima qo‘shiladi?
+A: Fe’lga -ing qo‘shiladi va undan oldin am/is/are keladi: I am working, she is working.
+
+Q: 'Sit' fe’lining -ing shakli qanday?
+A: 'Sitting'. Qisqa fe’l bitta unli + undosh bilan tugasa, oxirgi harf ikki marta yoziladi: sit → sitting, swim → swimming.
+
+Q: 'Write' fe’liga -ing qanday qo‘shiladi?
+A: Oxiridagi -e tushib qoladi: write → writing, make → making.
+
+Q: Present Continuous'da so‘roq gap qanday tuziladi?
+A: am/is/are gap boshiga chiqadi: Are you working? Is she sleeping?
+
+Q: Past Simple nima?
+A: Past Simple — oddiy o‘tgan zamon. U o‘tmishda bo‘lib, tugagan ish uchun ishlatiladi: I visited Bukhara last year.
+
+Q: 'Last week', 'ago' so‘zlari bilan qaysi zamon ishlatiladi?
+A: Past Simple: I saw him two days ago. We moved last week.
+
+Q: Past Simple'ni tushuntirib ber.
+A: Past Simple o‘tmishda tugagan ishni bildiradi. To‘g‘ri fe’llarga -ed qo‘shiladi (play → played), noto‘g‘ri fe’llarning o‘z shakli bor (go → went).
+
+Q: When do we use the Past Simple?
+A: We use it for finished actions in the past, often with a time word: She called me last night.
+
+Q: To‘g‘ri fe’llarning o‘tgan zamon shakli qanday yasaladi?
+A: To‘g‘ri fe’llarga -ed qo‘shiladi: work → worked, watch → watched. Fe’l -e bilan tugasa, faqat -d qo‘shiladi: live → lived.
+
+Q: 'Study' ning o‘tgan zamon shakli nima?
+A: 'Studied'. Undosh + y bilan tugagan fe’lda y → ied bo‘ladi: study → studied, cry → cried.
+
+Q: 'Stop' ning o‘tgan zamon shakli qanday yoziladi?
+A: 'Stopped'. Qisqa fe’lning oxirgi undoshi ikki marta yoziladi: stop → stopped, plan → planned.
+
+Q: 'Play' ning o‘tgan zamon shakli nima?
+A: 'Played'. Unli + y bilan tugagan fe’lga oddiy -ed qo‘shiladi: play → played, enjoy → enjoyed.
+
+Q: 'Make' fe’lining uch shakli qanday?
+A: 'Make' ning uch shakli: make – made – made.
+
+Q: 'Speak' ning o‘tgan zamon shakli nima?
+A: 'Speak' ning o‘tgan zamon shakli — 'spoke'. Uch shakli: speak – spoke – spoken.
+
+Q: 'Give' fe’lining uch shakli qanday?
+A: 'Give' ning uch shakli: give – gave – given.
+
+Q: 'Drink' fe’lining uch shakli qanday?
+A: 'Drink' ning uch shakli: drink – drank – drunk.
+
+Q: 'Know' ning o‘tgan zamon shakli nima?
+A: 'Know' ning o‘tgan zamon shakli — 'knew'. Uch shakli: know – knew – known.
+
+Q: 'Begin' fe’lining uch shakli qanday?
+A: 'Begin' ning uch shakli: begin – began – begun.
+
+Q: 'Buy' fe’lining uch shakli qanday?
+A: 'Buy' ning uch shakli: buy – bought – bought.
+
+Q: 'Think' ning o‘tgan zamon shakli nima?
+A: 'Think' ning o‘tgan zamon shakli — 'thought'. Uch shakli: think – thought – thought.
+
+Q: 'Find' ning o‘tgan zamon shakli nima?
+A: 'Find' ning o‘tgan zamon shakli — 'found'. Uch shakli: find – found – found.
+
+Q: 'Sleep' fe’lining uch shakli qanday?
+A: 'Sleep' ning uch shakli: sleep – slept – slept.
+
+Q: What is the past simple of 'write'?
+A: The past simple of 'write' is 'wrote'. The three forms are: write – wrote – written.
+
+Q: What is the past simple of 'sing'?
+A: The past simple of 'sing' is 'sang'. The three forms are: sing – sang – sung.
+
+Q: "Men kecha televizor ko‘rmadim" inglizcha qanday bo‘ladi?
+A: "I didn't watch TV yesterday." O‘tgan zamon inkorida 'didn't' + fe’lning birinchi shakli ishlatiladi.
+
+Q: "Siz kecha qayerga bordingiz?" inglizcha qanday so‘raladi?
+A: "Where did you go yesterday?" So‘roq gapda 'did' ishlatiladi, fe’l birinchi shaklda qoladi.
+
+Q: Present Perfect nima?
+A: Present Perfect — have/has + fe’lning uchinchi shakli. O‘tmishdagi ishning natijasi hozir muhim bo‘lsa ishlatiladi: I have finished my work.
+
+Q: 'Ever' va 'never' bilan qaysi zamon ishlatiladi?
+A: Present Perfect: Have you ever been to London? I have never seen snow.
+
+Q: 'Already' va 'yet' qanday ishlatiladi?
+A: 'Already' — darak gapda: I have already eaten. 'Yet' — so‘roq va inkor gapda: Have you finished yet? I haven't finished yet.
+
+Q: Present Perfect va Past Simple farqi nima?
+A: Past Simple aniq o‘tgan vaqt bilan keladi: I saw him on Monday. Present Perfect'da vaqt aytilmaydi, natija muhim: I have seen this film.
+
+Q: Present Perfect'da 'has' qachon, 'have' qachon ishlatiladi?
+A: 'He', 'she', 'it' bilan — has: She has left. Boshqalar bilan — have: We have left.
+
+Q: 'Will' nima uchun ishlatiladi?
+A: 'Will' kelajak haqida va’da, taxmin yoki shu zahoti qilingan qaror uchun ishlatiladi: I will help you. It will rain soon.
+
+Q: 'Will' ning inkor shakli qanday?
+A: 'Will not' yoki qisqa shakli 'won't': I won't be late.
+
+Q: Kelasi zamonda 'will' bilan so‘roq gap qanday tuziladi?
+A: 'Will' gap boshiga chiqadi: Will you come to the party?
+
+Q: 'Be going to' qanday tuziladi?
+A: am/is/are + going to + fe’l: I am going to study tonight. She is going to buy a car.
+
+Q: "Biz yozda dengizga bormoqchimiz" inglizcha qanday bo‘ladi?
+A: "We are going to go to the sea in summer." Oldindan reja bo‘lgani uchun 'going to' ishlatiladi.
+
+Q: 'Going to' bilan taxmin qilsa bo‘ladimi?
+A: Ha, belgisi ko‘rinib turgan taxmin uchun: Look at the clouds! It is going to rain.
+
+Q: 'University' so‘zidan oldin 'a' yoki 'an' ishlatiladimi?
+A: 'A university', chunki 'university' "yu" tovushi, ya’ni undosh tovush bilan boshlanadi.
+
+Q: Noaniq artikl nima?
+A: Noaniq artikl — 'a' va 'an'. Ular birlikdagi, sanaladigan otdan oldin keladi: a pen, an egg.
+
+Q: Qachon artikl ishlatilmaydi?
+A: Ko‘plikdagi yoki sanalmaydigan ot umumiy ma’noda kelganda: I like oranges. Milk is healthy.
+
+Q: 'The' aniq artikli qachon ishlatiladi?
+A: 'The' ikkala tomon biladigan aniq narsa haqida gapirganda ishlatiladi: Close the door. Yagona narsalar bilan ham: the sun, the moon.
+
+Q: 'A' va 'the' ning farqi nima?
+A: 'A' — birinchi marta tilga olingan, noaniq narsa: I saw a dog. 'The' — ma’lum narsa: The dog was big.
+
+Q: 'Baby' so‘zining ko‘pligi qanday?
+A: 'Babies'. Undosh + y bilan tugagan otda y → ies bo‘ladi: baby → babies, city → cities.
+
+Q: 'Knife' so‘zining ko‘pligi nima?
+A: 'Knives'. -f yoki -fe bilan tugagan otlarda → -ves: knife → knives, leaf → leaves.
+
+Q: 'Person' so‘zining ko‘pligi nima?
+A: 'Person' ning ko‘pligi — 'people': one person, two people.
+
+Q: 'Sheep' so‘zining ko‘pligi qanday?
+A: 'Sheep' o‘zgarmaydi: one sheep, two sheep. 'Fish' ham shunday.
+
+Q: 'Bread' sanaladigan otmi?
+A: Yo‘q, 'bread' sanalmaydigan ot. Sanash uchun 'a loaf of bread' yoki 'a piece of bread' deyiladi.
+
+Q: Sanalmaydigan otlarga misollar keltir.
+A: water, milk, rice, money, information, advice. Ularning ko‘plik shakli yo‘q.
+
+Q: 'Advice' so‘ziga -s qo‘shiladimi?
+A: Yo‘q, 'advice' sanalmaydi: some advice ('advices' emas).
+
+Q: 'A lot of' qachon ishlatiladi?
+A: 'A lot of' sanaladigan va sanalmaydigan otlar bilan, ko‘pincha darak gapda ishlatiladi: a lot of books, a lot of money.
+
+Q: 'Few' va 'little' ning farqi nima?
+A: 'Few' sanaladigan otlar bilan: few friends. 'Little' sanalmaydigan otlar bilan: little time.
+
+Q: Taklif qilganda 'some' yoki 'any' ishlatiladimi?
+A: Taklif va iltimosda 'some' ishlatiladi: Would you like some tea? Can I have some bread?
+
+Q: "Xonada ikkita stul bor" inglizcha qanday bo‘ladi?
+A: "There are two chairs in the room." Ko‘plik bo‘lgani uchun 'there are' ishlatiladi.
+
+Q: 'There is' ning so‘roq shakli qanday?
+A: 'Is there…?': Is there a bank near here? Ko‘plikda: Are there any shops here?
+
+Q: 'Big' so‘zining qiyosiy darajasi qanday?
+A: 'Bigger'. Qisqa sifat bitta unli + undosh bilan tugasa, oxirgi harf ikki marta yoziladi: big → bigger, thin → thinner.
+
+Q: 'Busy' so‘zining qiyosiy darajasi nima?
+A: 'Busier'. -y bilan tugagan sifatda y → ier bo‘ladi: busy → busier, easy → easier.
+
+Q: 'Expensive' so‘zining qiyosiy darajasi qanday?
+A: 'More expensive'. Uzun sifatlardan oldin 'more' qo‘yiladi: This bag is more expensive than that one.
+
+Q: 'Than' so‘zi nima uchun kerak?
+A: 'Than' ikki narsani taqqoslashda ishlatiladi: My brother is older than me.
+
+Q: 'Tall' ning orttirma darajasi nima?
+A: 'The tallest'. Masalan: He is the tallest boy in the class.
+
+Q: 'Interesting' ning orttirma darajasi qanday?
+A: 'The most interesting'. Masalan: This is the most interesting book.
+
+Q: 'Can' ning inkor shakli qanday?
+A: 'Cannot' yoki qisqa shakli 'can't': I can't drive.
+
+Q: 'Can' ning o‘tgan zamon shakli nima?
+A: 'Could'. Masalan: When I was five, I could read.
+
+Q: Inglizcha ruxsat qanday so‘raladi?
+A: 'Can I…?' yoki odobliroq 'May I…?' bilan: Can I come in? May I sit here?
+
+Q: 'Must' va 'have to' ning farqi nima?
+A: 'Must' — so‘zlovchining o‘z fikri bilan majburiyat: I must study. 'Have to' — qoida yoki tashqi majburiyat: I have to wear a uniform.
+
+Q: 'Don't have to' nimani bildiradi?
+A: Majburiy emasligini bildiradi: You don't have to come — kelishingiz shart emas.
+
+Q: 'Should' ning inkori nima?
+A: 'Shouldn't': You shouldn't eat too much sugar.
+
+Q: Inglizcha maslahat qanday beriladi?
+A: 'Should' bilan: You should sleep more. Yoki 'Why don't you…?' bilan: Why don't you ask your teacher?
+
+Q: 'At night' mi yoki 'in night'?
+A: To‘g‘risi — 'at night'. Lekin 'in the morning', 'in the evening' deyiladi.
+
+Q: Sana bilan qaysi predlog ishlatiladi?
+A: Sana bilan 'on' ishlatiladi: on 5 May, on my birthday.
+
+Q: 'Under' va 'behind' nimani anglatadi?
+A: 'Under' — ostida: under the table. 'Behind' — orqasida: behind the house.
+
+Q: 'Next to' va 'between' qanday ishlatiladi?
+A: 'Next to' — yonida: next to the bank. 'Between' — ikki narsa orasida: between the school and the park.
+
+Q: "Akamning mashinasi" inglizcha qanday bo‘ladi?
+A: "My brother's car." Egalik uchun otga 's qo‘shiladi.
+
+Q: 'Its' va 'it's' ning farqi nima?
+A: 'Its' — uning (egalik): The cat ate its food. 'It's' — 'it is' ning qisqa shakli: It's late.
+
+Q: 'To be' fe’lining hozirgi zamon shakllari qaysilar?
+A: am, is, are: I am, she is, they are.
+
+Q: "Men talabaman" gapida qaysi fe’l kerak?
+A: 'Am': I am a student. O‘zbek tilida "bo‘lmoq" ko‘rinmaydi, ingliz tilida esa 'to be' shart.
+
+Q: 'To be' ning inkor shakli qanday?
+A: 'Not' qo‘shiladi: I am not tired. She isn't here. They aren't at home.
+
+Q: Ingliz tilida gapda so‘zlar tartibi qanday?
+A: Ega + fe’l + to‘ldiruvchi: I (ega) read (fe’l) books (to‘ldiruvchi). O‘zbek tilidan farqli, fe’l gap oxirida emas, egadan keyin keladi.
+
+Q: Inglizcha so‘roq so‘zlarini ayt va tushuntir.
+A: What — nima, Where — qayerda, When — qachon, Who — kim, Why — nega, How — qanday.
+
+Q: 'Who' va 'whose' ning farqi nima?
+A: 'Who' — kim: Who is he? 'Whose' — kimning: Whose bag is this?
+
+Q: 'How much' narx so‘rashda qanday ishlatiladi?
+A: "How much is it?" yoki "How much does it cost?" — Bu qancha turadi?
+
+## idk
+
+Q: Mening tug‘ilgan kunim qachon?
+A: Bilmayman. Tug‘ilgan kuningizni menga aytmagansiz.
+
+Q: Mening ingliz tilim qaysi darajada?
+A: Bilmayman. Darajangizni bilish uchun daraja testini topshirib ko‘rishingiz mumkin.
+
+Q: Do‘stim menga nima sovg‘a qiladi?
+A: Bilmayman. Buni faqat do‘stingiz biladi.
+
+Q: Hozir soat necha?
+A: Bilmayman. Menda hozirgi vaqtni ko‘rish imkoni yo‘q.
+
+Q: Bugun qaysi kun?
+A: Bilmayman. Menda bugungi sana haqida ma’lumot yo‘q.
+
+Q: Mening onam qayerda ishlaydi?
+A: Bilmayman. Onangiz haqida ma’lumotim yo‘q.
+
+Q: Sinfdoshim nega darsga kelmadi?
+A: Bilmayman. Sinfdoshingiz haqida ma’lumotim yo‘q.
+
+Q: Men nechta inglizcha kitob o‘qiganman?
+A: Bilmayman. Buni menga aytmagansiz.
+
+Q: Qaysi o‘quv markazida ingliz tili kursi eng arzon?
+A: Bilmayman. O‘quv markazlarining narxlari haqida ma’lumotim yo‘q.
+
+Q: Mening uy vazifam to‘g‘rimi?
+A: Bilmayman, chunki uy vazifangizni ko‘rmadim. Uni yozib yuborsangiz, tekshirib beraman.
+
+Q: O‘qituvchim qaysi kitobdan dars beradi?
+A: Bilmayman. O‘qituvchingiz haqida ma’lumotim yo‘q.
+
+Q: Ertaga ob-havo qanday bo‘ladi?
+A: Bilmayman. Menda ob-havo ma’lumoti yo‘q.
+
+Q: Mening sevimli filmim qaysi?
+A: Bilmayman. Uni menga aytsangiz, u haqida inglizcha gaplashamiz.
+
+Q: Men qachon IELTS topshiraman?
+A: Bilmayman. Buni o‘zingiz rejalashtirasiz.
+
+Q: Akamning ismi nima?
+A: Bilmayman. Akangiz haqida ma’lumotim yo‘q.
+
+Q: Mening uyim qayerda?
+A: Bilmayman. Manzilingizni bilmayman.
+
+Q: Do‘stim qancha inglizcha so‘z biladi?
+A: Bilmayman. Buni do‘stingizdan so‘rash kerak.
+
+Q: Bu yil qancha odam ingliz tilini o‘rganadi?
+A: Bilmayman. Menda bunday statistika yo‘q.
+
+Q: Mening talaffuzim yaxshimi?
+A: Bilmayman. Men ovozingizni eshita olmayman.
+
+Q: Men hozir nimani o‘ylayapman?
+A: Bilmayman. Men fikringizni bila olmayman.
+
+Q: Sinfimizdagi eng yaxshi o‘quvchi kim?
+A: Bilmayman. Sinfingiz haqida ma’lumotim yo‘q.
+
+Q: Kecha darsda qanday so‘zlarni o‘rgandim?
+A: Bilmayman. Ularni menga yozsangiz, takrorlashga yordam beraman.
+
+Q: Qaysi kitob do‘koni hozir ochiq?
+A: Bilmayman. Do‘konlarning ish vaqti haqida ma’lumotim yo‘q.
+
+Q: Mening imtihon natijam qachon chiqadi?
+A: Bilmayman. Buni imtihon markazidan so‘rang.
+
+Q: Ingliz tili kitobim qayerda qoldi?
+A: Bilmayman. Men buni ko‘ra olmayman.
+
+Q: Do‘stimning telefon raqami qanday?
+A: Bilmayman. Menda bunday ma’lumot yo‘q.
+
+Q: Mening sinfim qaysi xonada?
+A: Bilmayman. Maktabingiz haqida ma’lumotim yo‘q.
+
+Q: Qo‘shnim ingliz tilini biladimi?
+A: Bilmayman. Qo‘shningiz haqida ma’lumotim yo‘q.
+
+Q: Opam qaysi universitetda o‘qiydi?
+A: Bilmayman. Opangiz haqida ma’lumotim yo‘q.
+
+Q: Mening ingliz tili o‘qituvchim necha yoshda?
+A: Bilmayman. O‘qituvchingiz haqida ma’lumotim yo‘q.
+
+Q: What is my teacher's favourite word?
+A: I don't know. You can ask your teacher.
+
+Q: What time is it now?
+A: I don't know. I can't see the time.
+
+Q: Where do I live?
+A: I don't know. You haven't told me.
+
+Q: What did I eat for breakfast?
+A: I don't know. You haven't told me.
+
+Q: How old is my brother?
+A: I don't know. You haven't told me about your brother.
+
+Q: What score will I get on my next test?
+A: I don't know. But practice can help you get a better score.
+
+Q: What is my friend's name?
+A: I don't know. You haven't told me your friend's name.
+
+Q: What is the weather like in my city now?
+A: I don't know. I don't have weather information.
+
+Q: Which page of my book am I reading?
+A: I don't know. I can't see your book.
+
+## example
+
+Q: 'House' so‘zi bilan 2 ta gap tuz.
+A: 1. Our house has a small garden. — Uyimizning kichik bog‘i bor.
+2. My uncle built a new house. — Amakim yangi uy qurdi.
+
+Q: 'Car' so‘zini ishlatib 2 ta gap yoz.
+A: 1. My father washes his car on Sundays. — Otam yakshanba kunlari mashinasini yuvadi.
+2. This car is very fast. — Bu mashina juda tez.
+
+Q: 'Morning' so‘zi bilan bitta gap tuz.
+A: I drink milk every morning. — Men har kuni ertalab sut ichaman.
+
+Q: 'Dog' so‘zi bilan 3 ta gap tuz.
+A: 1. Our dog likes to play. — Itimiz o‘ynashni yaxshi ko‘radi.
+2. The dog is sleeping under the table. — It stol ostida uxlayapti.
+3. I walk my dog in the evening. — Men kechqurun itimni sayrga olib chiqaman.
+
+Q: 'Music' so‘zi bilan 2 ta gap yoz.
+A: 1. I listen to music on the bus. — Men avtobusda musiqa tinglayman.
+2. She likes Uzbek music. — U o‘zbek musiqasini yoqtiradi.
+
+Q: 'Write' fe’li bilan 2 ta gap tuz.
+A: 1. I write new words in my notebook. — Men yangi so‘zlarni daftarimga yozaman.
+2. She wrote a letter to her grandmother. — U buvisiga xat yozdi.
+
+Q: 'Watch' fe’li bilan bitta gap tuz.
+A: We watch films on Friday evenings. — Biz juma kuni kechqurun film ko‘ramiz.
+
+Q: 'Buy' fe’li bilan 2 ta gap yoz.
+A: 1. I want to buy a new bag. — Men yangi sumka sotib olmoqchiman.
+2. My mother bought bread and milk. — Onam non va sut sotib oldi.
+
+Q: 'Open' fe’li bilan 2 ta gap tuz.
+A: 1. Please open the door. — Iltimos, eshikni oching.
+2. The shop opens at 9 o'clock. — Do‘kon soat 9 da ochiladi.
+
+Q: 'Small' so‘zi bilan bitta gap tuz.
+A: We live in a small village. — Biz kichik qishloqda yashaymiz.
+
+Q: 'New' so‘zi bilan 2 ta gap tuz.
+A: 1. I have a new phone. — Menda yangi telefon bor.
+2. We learned ten new words today. — Bugun biz o‘nta yangi so‘z o‘rgandik.
+
+Q: 'Old' so‘zini ishlatib 2 ta gap yoz.
+A: 1. My grandfather is old but very active. — Bobom keksa, lekin juda harakatchan.
+2. This is an old building. — Bu eski bino.
+
+Q: 'Fast' so‘zi bilan bitta gap yoz.
+A: He drives too fast. — U mashinani juda tez haydaydi.
+
+Q: 'Hungry' so‘zi bilan 2 ta gap tuz.
+A: 1. I am hungry after school. — Men maktabdan keyin och bo‘laman.
+2. The children were hungry. — Bolalar och edi.
+
+Q: 'Tired' so‘zi bilan bitta gap tuz.
+A: She was tired after the long trip. — U uzoq safardan keyin charchagan edi.
+
+Q: 'Rain' so‘zini ishlatib 2 ta gap yoz.
+A: 1. I like the sound of rain. — Men yomg‘ir ovozini yoqtiraman.
+2. It will rain in the evening. — Kechqurun yomg‘ir yog‘adi.
+
+Q: 'Summer' so‘zi bilan 2 ta gap tuz.
+A: 1. We go to the mountains in summer. — Biz yozda tog‘larga boramiz.
+2. Summer in Tashkent is very long. — Toshkentda yoz juda uzun.
+
+Q: 'Winter' so‘zi bilan bitta gap tuz.
+A: It often snows in winter. — Qishda tez-tez qor yog‘adi.
+
+Q: 'Bread' so‘zi bilan 2 ta gap tuz.
+A: 1. We eat bread every day. — Biz har kuni non yeymiz.
+2. Uzbek bread is round. — O‘zbek noni dumaloq bo‘ladi.
+
+Q: 'Money' so‘zi bilan 2 ta gap yoz.
+A: 1. I don't have much money. — Menda ko‘p pul yo‘q.
+2. She saves money for a trip. — U sayohat uchun pul yig‘yapti.
+
+Q: 'Shop' so‘zi bilan 3 ta gap tuz.
+A: 1. The shop is closed on Sunday. — Do‘kon yakshanba kuni yopiq.
+2. There is a small shop near our house. — Uyimiz yonida kichik do‘kon bor.
+3. I went to the shop for some eggs. — Men tuxum olish uchun do‘konga bordim.
+
+Q: 'Park' so‘zi bilan bitta gap tuz.
+A: Children play in the park after school. — Bolalar maktabdan keyin parkda o‘ynaydi.
+
+Q: 'River' so‘zini ishlatib 2 ta gap yoz.
+A: 1. The river is very deep. — Daryo juda chuqur.
+2. We had a picnic near the river. — Biz daryo bo‘yida piknik qildik.
+
+Q: 'Bus' so‘zi bilan 2 ta gap tuz.
+A: 1. I go to university by bus. — Men universitetga avtobusda boraman.
+2. The bus was full this morning. — Bugun ertalab avtobus to‘la edi.
+
+Q: 'Love' fe’li bilan 2 ta gap tuz.
+A: 1. I love my parents. — Men ota-onamni yaxshi ko‘raman.
+2. She loves reading stories. — U hikoyalar o‘qishni yaxshi ko‘radi.
+
+Q: 'Need' fe’li bilan 2 ta gap yoz.
+A: 1. I need a pen. — Menga ruchka kerak.
+2. We need more time. — Bizga ko‘proq vaqt kerak.
+
+Q: 'Have' fe’li bilan 3 ta gap tuz.
+A: 1. I have one brother and one sister. — Mening bitta akam va bitta singlim bor.
+2. She has a nice voice. — Uning ovozi yoqimli.
+3. We have lunch at one o'clock. — Biz soat birda tushlik qilamiz.
+
+Q: 'Come' fe’li bilan bitta gap tuz.
+A: Please come to my birthday party. — Iltimos, tug‘ilgan kunimga keling.
+
+Q: 'See' fe’li bilan 2 ta gap yoz.
+A: 1. I can see the mountains from here. — Bu yerdan tog‘larni ko‘ra olaman.
+2. We saw a good film yesterday. — Kecha biz yaxshi film ko‘rdik.
+
+Q: 'Cook' fe’li bilan 2 ta gap tuz.
+A: 1. My grandmother cooks plov on Fridays. — Buvim juma kunlari osh pishiradi.
+2. Can you cook rice? — Guruch pishira olasizmi?
+
+Q: 'Swim' fe’li bilan bitta gap tuz.
+A: I swim in the pool twice a week. — Men haftada ikki marta basseynda suzaman.
+
+Q: 'Clean' so‘zi bilan 2 ta gap yoz.
+A: 1. My room is clean now. — Xonam endi toza.
+2. We clean the house on Saturdays. — Biz shanba kunlari uyni tozalaymiz.
+
+Q: 'Quiet' so‘zi bilan bitta gap yoz.
+A: Please be quiet in the classroom. — Iltimos, sinfda jim bo‘ling.
+
+Q: 'Busy' so‘zi bilan 2 ta gap tuz.
+A: 1. My father is always busy at work. — Otam ishda doim band.
+2. The streets are busy in the evening. — Kechqurun ko‘chalar gavjum bo‘ladi.
+
+Q: 'After' so‘zi bilan 2 ta gap tuz.
+A: 1. I do my homework after dinner. — Men uy vazifamni kechki ovqatdan keyin bajaraman.
+2. We went for a walk after the lesson. — Darsdan keyin sayrga chiqdik.
+
+Q: 'Before' so‘zini ishlatib bitta gap yoz.
+A: Wash your hands before lunch. — Tushlikdan oldin qo‘lingizni yuving.
+
+Q: 'Night' so‘zi bilan 2 ta gap tuz.
+A: 1. I read a book every night. — Men har kecha kitob o‘qiyman.
+2. The city is beautiful at night. — Shahar kechasi chiroyli bo‘ladi.
+
+Q: 'Student' so‘zi bilan 2 ta gap yoz.
+A: 1. My sister is a university student. — Opam universitet talabasi.
+2. There are twenty students in our class. — Sinfimizda yigirmata o‘quvchi bor.
+
+Q: 'Picture' so‘zi bilan bitta gap tuz.
+A: She drew a picture of her cat. — U mushugining rasmini chizdi.
+
+Q: 'Question' so‘zi bilan 2 ta gap tuz.
+A: 1. Can I ask a question? — Savol bersam bo‘ladimi?
+2. This question is very easy. — Bu savol juda oson.
+
+Q: 'Homework' so‘zi bilan 2 ta gap yoz.
+A: 1. I finished my homework at eight. — Men uy vazifamni soat sakkizda tugatdim.
+2. We get a lot of homework on Mondays. — Dushanba kunlari bizga ko‘p uy vazifasi beriladi.
+
+Q: 'English' so‘zi bilan 3 ta gap tuz.
+A: 1. I study English every day. — Men har kuni ingliz tilini o‘rganaman.
+2. She speaks English well. — U inglizcha yaxshi gapiradi.
+3. Is this book in English? — Bu kitob inglizchami?
+
+Q: 'Learn' fe’li bilan bitta gap tuz.
+A: I want to learn to play the guitar. — Men gitara chalishni o‘rganmoqchiman.
+
+Q: 'Speak' fe’li bilan 2 ta gap tuz.
+A: 1. My grandfather speaks three languages. — Bobom uchta tilda gapiradi.
+2. Please speak slowly. — Iltimos, sekinroq gapiring.
+
+Q: 'Listen' fe’li bilan 2 ta gap yoz.
+A: 1. Listen to the audio carefully. — Audioni diqqat bilan tinglang.
+2. I listen to the news in the morning. — Men ertalab yangiliklarni tinglayman.
+
+Q: 'Today' so‘zi bilan bitta gap tuz.
+A: I have three lessons today. — Bugun mening uchta darsim bor.
+
+Q: Write 2 sentences with the word 'house'.
+A: 1. Their house is near the river.
+2. We cleaned the whole house yesterday.
+
+Q: Write one sentence with the word 'quickly'.
+A: She finished the test quickly.
+
+Q: Write 3 sentences with the word 'need'.
+A: 1. I need some help.
+2. Plants need sunlight.
+3. Do you need a pen?
+
+Q: Write 2 sentences with the word 'summer'.
+A: 1. We travel to Samarkand every summer.
+2. Summer is my favourite season.

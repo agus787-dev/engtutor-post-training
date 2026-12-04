@@ -44,15 +44,15 @@ def example(task, source, question, answer):
 
 
 # ---------------------------------------------------------------- 1. seeds.txt
-def from_seeds():
+def from_seeds(path=DATA / "seeds.txt", source="seeds"):
     """'## section' = task, 'Q:' = question, 'A:' = answer (can continue on the next lines)."""
     out, task, q, a = [], None, None, []
 
     def flush():
         if q and a:
-            out.append(example(task, "seeds", q, "\n".join(a)))
+            out.append(example(task, source, q, "\n".join(a)))
 
-    for line in (DATA / "seeds.txt").read_text(encoding="utf-8").splitlines():
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
         if line.startswith("# ") or line == "#":
             continue
         if line.startswith("## "):
@@ -84,9 +84,9 @@ TOPICS = {   # topic -> (Uzbek name for questions, English name for questions)
 }
 
 
-def read_vocab():
+def read_vocab(path=DATA / "vocab.tsv"):
     rows = []
-    for line in (DATA / "vocab.tsv").read_text(encoding="utf-8").splitlines():
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
         if line.startswith("#") or line.startswith("topic\t") or not line.strip():
             continue
         topic, en, uz = line.split("\t")
@@ -188,6 +188,7 @@ TO_UZ = ["O‘zbek tiliga tarjima qil: {s}", "O‘zbekchaga tarjima qil: {s}",
 
 
 def read_pairs(name, a_tag, b_tag):
+    """name: a file in sft/data/ or a full path."""
     pairs, a = [], None
     for line in (DATA / name).read_text(encoding="utf-8").splitlines():
         if line.startswith(a_tag):

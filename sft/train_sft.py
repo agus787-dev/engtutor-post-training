@@ -9,6 +9,7 @@ Run:  python3 sft/train_sft.py --method lora
       python3 sft/train_sft.py --method qlora
       python3 sft/train_sft.py --method lora --max-steps 3     (quick test: memory and speed, nothing is saved)
       python3 sft/train_sft.py --method lora --base Qwen2.5-1.5B --out sft-lora-1.5b --grad-ckpt   (SFT v2)
+      python3 sft/train_sft.py --method lora --data sft_v3/data --out sft-lora-v3                    (SFT v3 data)
 Out:  chat_ui/adapters/sft-<method>/                       adapter of the best epoch (lowest validation loss)
       chat_ui/adapters/sft-<method>/training_log.json      loss of every step, validation loss of every epoch
 """
@@ -30,6 +31,7 @@ def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument("--method", choices=["lora", "qlora"], required=True)
     p.add_argument("--base", default="Qwen2.5-0.5B")
+    p.add_argument("--data", default="sft", help="folder with train.jsonl and val.jsonl (v1: sft, v3: sft_v3/data)")
     p.add_argument("--out", help="adapter folder name in chat_ui/adapters/ (default: sft-<method>)")
     p.add_argument("--epochs", type=int, default=3)
     p.add_argument("--batch", type=int, default=8)
@@ -122,7 +124,7 @@ def main():
     tok = AutoTokenizer.from_pretrained(ROOT / args.base)
     pad_id = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
     load = lambda name: [encode(tok, json.loads(l), args.max_len)
-                         for l in (ROOT / "sft" / name).read_text(encoding="utf-8").splitlines() if l.strip()]
+                         for l in (ROOT / args.data / name).read_text(encoding="utf-8").splitlines() if l.strip()]
     train, val = load("train.jsonl"), load("val.jsonl")
 
     model = load_model(args, device)

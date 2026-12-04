@@ -1,0 +1,694 @@
+# SFT v3: new simple English-Uzbek sentence pairs (written with an LLM), for the translation task.
+# Same format as sft/data/external_tatoeba.txt: 'EN:' English sentence, 'UZ:' Uzbek sentence; pairs separated by a blank line.
+# build_v3.py turns each pair into a question in a random direction.
+# WARNING: do not add eval sentences or eval word-meaning words (window, teacher, library, ...) here (test leak).
+
+EN: Good morning! How are you?
+UZ: Xayrli tong! Qalaysiz?
+
+EN: Nice to meet you.
+UZ: Tanishganimdan xursandman.
+
+EN: What is your name?
+UZ: Ismingiz nima?
+
+EN: Where are you from?
+UZ: Siz qayerdansiz?
+
+EN: I am from Samarkand.
+UZ: Men Samarqanddanman.
+
+EN: How old are you?
+UZ: Necha yoshdasiz?
+
+EN: I am nineteen years old.
+UZ: Men o‘n to‘qqiz yoshdaman.
+
+EN: See you later.
+UZ: Keyinroq ko‘rishamiz.
+
+EN: Thank you very much.
+UZ: Katta rahmat.
+
+EN: You are welcome.
+UZ: Arzimaydi.
+
+EN: Excuse me, where is the station?
+UZ: Kechirasiz, vokzal qayerda?
+
+EN: I don't understand.
+UZ: Men tushunmayapman.
+
+EN: Can you repeat that, please?
+UZ: Iltimos, qaytarib yubora olasizmi?
+
+EN: Please speak more slowly.
+UZ: Iltimos, sekinroq gapiring.
+
+EN: My family is not very big.
+UZ: Mening oilam unchalik katta emas.
+
+EN: I have an older brother.
+UZ: Mening akam bor.
+
+EN: My father is an engineer.
+UZ: Otam muhandis.
+
+EN: My mother works at a school.
+UZ: Onam maktabda ishlaydi.
+
+EN: My grandparents live in a village.
+UZ: Bobom va buvim qishloqda yashaydi.
+
+EN: My younger brother is five years old.
+UZ: Ukam besh yoshda.
+
+EN: We often visit our relatives.
+UZ: Biz qarindoshlarimiznikiga tez-tez boramiz.
+
+EN: Our house has three rooms.
+UZ: Uyimizda uchta xona bor.
+
+EN: My room is small but clean.
+UZ: Xonam kichik, lekin toza.
+
+EN: There is a garden behind our house.
+UZ: Uyimiz orqasida bog‘ bor.
+
+EN: We have a cat and a dog.
+UZ: Bizda mushuk va it bor.
+
+EN: The keys are on the shelf.
+UZ: Kalitlar javonda.
+
+EN: Please close the door.
+UZ: Iltimos, eshikni yoping.
+
+EN: Turn off the light, please.
+UZ: Iltimos, chiroqni o‘chiring.
+
+EN: I get up at seven o'clock.
+UZ: Men soat yettida turaman.
+
+EN: I wash my face and brush my teeth.
+UZ: Men yuzimni yuvaman va tishimni tozalayman.
+
+EN: I have breakfast with my family.
+UZ: Men oilam bilan nonushta qilaman.
+
+EN: I go to university by metro.
+UZ: Men universitetga metroda boraman.
+
+EN: Classes start at nine.
+UZ: Darslar soat to‘qqizda boshlanadi.
+
+EN: I come home at five.
+UZ: Men uyga soat beshda kelaman.
+
+EN: In the evening I do my homework.
+UZ: Kechqurun uy vazifamni bajaraman.
+
+EN: I usually go to bed at eleven.
+UZ: Men odatda soat o‘n birda yotaman.
+
+EN: On Sundays I sleep late.
+UZ: Yakshanba kunlari kech uxlayman.
+
+EN: I like to read in the evening.
+UZ: Men kechqurun kitob o‘qishni yoqtiraman.
+
+EN: She is a nurse.
+UZ: U hamshira.
+
+EN: He works in a hospital.
+UZ: U shifoxonada ishlaydi.
+
+EN: My uncle is a driver.
+UZ: Amakim haydovchi.
+
+EN: My aunt sells clothes at the bazaar.
+UZ: Xolam bozorda kiyim sotadi.
+
+EN: I want to be a programmer.
+UZ: Men dasturchi bo‘lmoqchiman.
+
+EN: She studies medicine.
+UZ: U tibbiyotni o‘qiydi.
+
+EN: Our school is near the park.
+UZ: Maktabimiz park yaqinida.
+
+EN: We have English on Mondays and Thursdays.
+UZ: Bizda dushanba va payshanba kunlari ingliz tili darsi bor.
+
+EN: My favourite subject is mathematics.
+UZ: Mening sevimli fanim — matematika.
+
+EN: Open your books, please.
+UZ: Iltimos, kitoblaringizni oching.
+
+EN: Write the answer in your notebook.
+UZ: Javobni daftaringizga yozing.
+
+EN: The lesson is over.
+UZ: Dars tugadi.
+
+EN: I passed the exam.
+UZ: Men imtihondan o‘tdim.
+
+EN: He failed the test.
+UZ: U testdan o‘ta olmadi.
+
+EN: We had a test last Friday.
+UZ: O‘tgan juma kuni bizda test bo‘ldi.
+
+EN: I need a new notebook.
+UZ: Menga yangi daftar kerak.
+
+EN: Can I borrow your pen?
+UZ: Ruchkangizni olib tursam bo‘ladimi?
+
+EN: This word is difficult.
+UZ: Bu so‘z qiyin.
+
+EN: What does this word mean?
+UZ: Bu so‘z nimani anglatadi?
+
+EN: How do you say this in English?
+UZ: Buni inglizcha qanday aytasiz?
+
+EN: I am learning new words every day.
+UZ: Men har kuni yangi so‘zlarni o‘rganyapman.
+
+EN: She speaks English and Russian.
+UZ: U ingliz va rus tillarida gapiradi.
+
+EN: I want to study abroad.
+UZ: Men chet elda o‘qimoqchiman.
+
+EN: I am hungry.
+UZ: Men ochman.
+
+EN: Let's have lunch.
+UZ: Keling, tushlik qilamiz.
+
+EN: I would like a cup of tea.
+UZ: Men bir piyola choy ichmoqchiman.
+
+EN: The soup is very tasty.
+UZ: Sho‘rva juda mazali.
+
+EN: We eat plov on Thursdays.
+UZ: Biz payshanba kunlari osh yeymiz.
+
+EN: My mother makes delicious somsa.
+UZ: Onam mazali somsa pishiradi.
+
+EN: I don't eat meat.
+UZ: Men go‘sht yemayman.
+
+EN: Can I have some water, please?
+UZ: Iltimos, menga suv bera olasizmi?
+
+EN: The bread is fresh.
+UZ: Non yangi.
+
+EN: I drink green tea after dinner.
+UZ: Men kechki ovqatdan keyin ko‘k choy ichaman.
+
+EN: She doesn't like sugar in her tea.
+UZ: U choyiga shakar solishni yoqtirmaydi.
+
+EN: The restaurant is closed today.
+UZ: Restoran bugun yopiq.
+
+EN: How much is this shirt?
+UZ: Bu ko‘ylak qancha turadi?
+
+EN: It is too expensive.
+UZ: Bu juda qimmat.
+
+EN: Do you have a smaller size?
+UZ: Kichikroq o‘lchami bormi?
+
+EN: I will take this one.
+UZ: Men shunisini olaman.
+
+EN: Where can I buy a SIM card?
+UZ: SIM karta qayerdan sotib olsam bo‘ladi?
+
+EN: The shop opens at ten.
+UZ: Do‘kon soat o‘nda ochiladi.
+
+EN: I paid by card.
+UZ: Men karta orqali to‘ladim.
+
+EN: The market is very busy on Sundays.
+UZ: Yakshanba kunlari bozor juda gavjum bo‘ladi.
+
+EN: It is sunny today.
+UZ: Bugun quyoshli.
+
+EN: It snowed last night.
+UZ: Kecha kechasi qor yog‘di.
+
+EN: It is very windy today.
+UZ: Bugun juda shamolli.
+
+EN: I like spring because it is warm.
+UZ: Men bahorni yoqtiraman, chunki havo iliq bo‘ladi.
+
+EN: Take an umbrella, it may rain.
+UZ: Soyabon olib oling, yomg‘ir yog‘ishi mumkin.
+
+EN: Summer in Bukhara is very dry.
+UZ: Buxoroda yoz juda quruq bo‘ladi.
+
+EN: The leaves are yellow in autumn.
+UZ: Kuzda barglar sariq bo‘ladi.
+
+EN: Where is the nearest bus stop?
+UZ: Eng yaqin avtobus bekati qayerda?
+
+EN: Go straight and turn left.
+UZ: To‘g‘riga yuring va chapga buriling.
+
+EN: The bank is next to the post office.
+UZ: Bank pochta yonida.
+
+EN: Is it far from here?
+UZ: Bu yerdan uzoqmi?
+
+EN: It takes ten minutes on foot.
+UZ: Piyoda o‘n daqiqa ketadi.
+
+EN: I am lost.
+UZ: Men adashib qoldim.
+
+EN: We took a taxi to the airport.
+UZ: Biz aeroportga taksida bordik.
+
+EN: The train leaves at six in the morning.
+UZ: Poyezd ertalab soat oltida jo‘naydi.
+
+EN: I bought two tickets to Khiva.
+UZ: Men Xivaga ikkita chipta sotib oldim.
+
+EN: Our flight was late.
+UZ: Reysimiz kechikdi.
+
+EN: We stayed in a small hotel.
+UZ: Biz kichik mehmonxonada qoldik.
+
+EN: Samarkand is a very old city.
+UZ: Samarqand juda qadimiy shahar.
+
+EN: Many tourists visit Khiva.
+UZ: Xivaga ko‘p sayyohlar keladi.
+
+EN: I have never been to London.
+UZ: Men hech qachon Londonda bo‘lmaganman.
+
+EN: I want to travel around the world.
+UZ: Men dunyo bo‘ylab sayohat qilmoqchiman.
+
+EN: I play chess with my grandfather.
+UZ: Men bobom bilan shaxmat o‘ynayman.
+
+EN: She can play the piano.
+UZ: U pianino chala oladi.
+
+EN: We go swimming in summer.
+UZ: Biz yozda suzishga boramiz.
+
+EN: My hobby is drawing.
+UZ: Mening sevimli mashg‘ulotim — rasm chizish.
+
+EN: He likes watching football on TV.
+UZ: U televizorda futbol ko‘rishni yoqtiradi.
+
+EN: I listen to music every day.
+UZ: Men har kuni musiqa tinglayman.
+
+EN: Do you like reading books?
+UZ: Kitob o‘qishni yoqtirasizmi?
+
+EN: Let's go to the cinema.
+UZ: Keling, kinoga boramiz.
+
+EN: The film was very interesting.
+UZ: Film juda qiziqarli edi.
+
+EN: I am tired today.
+UZ: Bugun men charchadim.
+
+EN: She is sad because she lost her phone.
+UZ: U telefonini yo‘qotgani uchun xafa.
+
+EN: I am very glad to see you.
+UZ: Sizni ko‘rganimdan juda xursandman.
+
+EN: Don't worry, everything will be fine.
+UZ: Xavotir olmang, hammasi yaxshi bo‘ladi.
+
+EN: I am afraid of dogs.
+UZ: Men itlardan qo‘rqaman.
+
+EN: He was angry with me.
+UZ: U mendan jahli chiqdi.
+
+EN: I am bored.
+UZ: Menga zerikarli.
+
+EN: I have a headache.
+UZ: Boshim og‘riyapti.
+
+EN: She has a cold.
+UZ: U shamollab qolgan.
+
+EN: You should rest at home.
+UZ: Siz uyda dam olishingiz kerak.
+
+EN: I feel better today.
+UZ: Bugun o‘zimni yaxshiroq his qilyapman.
+
+EN: Drink more water.
+UZ: Ko‘proq suv iching.
+
+EN: My leg hurts.
+UZ: Oyog‘im og‘riyapti.
+
+EN: Where is the pharmacy?
+UZ: Dorixona qayerda?
+
+EN: I visited my grandmother last weekend.
+UZ: O‘tgan dam olish kunlari buvimnikiga bordim.
+
+EN: We watched a film yesterday evening.
+UZ: Kecha kechqurun biz film ko‘rdik.
+
+EN: She called me two hours ago.
+UZ: U menga ikki soat oldin qo‘ng‘iroq qildi.
+
+EN: I lost my keys.
+UZ: Men kalitlarimni yo‘qotib qo‘ydim.
+
+EN: He arrived in Tashkent on Monday.
+UZ: U dushanba kuni Toshkentga keldi.
+
+EN: We finished the project last month.
+UZ: Biz loyihani o‘tgan oy tugatdik.
+
+EN: I was at home all day.
+UZ: Men kun bo‘yi uyda edim.
+
+EN: They were in Samarkand last summer.
+UZ: Ular o‘tgan yozda Samarqandda edi.
+
+EN: Did you see my message?
+UZ: Xabarimni ko‘rdingizmi?
+
+EN: I didn't sleep well.
+UZ: Men yaxshi uxlamadim.
+
+EN: I will call you in the evening.
+UZ: Kechqurun sizga qo‘ng‘iroq qilaman.
+
+EN: We are going to visit Khiva next year.
+UZ: Biz kelasi yili Xivaga bormoqchimiz.
+
+EN: She will finish university in two years.
+UZ: U ikki yildan keyin universitetni tugatadi.
+
+EN: I am going to learn French.
+UZ: Men fransuz tilini o‘rganmoqchiman.
+
+EN: The meeting will start at three.
+UZ: Yig‘ilish soat uchda boshlanadi.
+
+EN: What are you doing now?
+UZ: Hozir nima qilyapsiz?
+
+EN: I am cooking dinner.
+UZ: Men kechki ovqat tayyorlayapman.
+
+EN: The children are sleeping.
+UZ: Bolalar uxlayapti.
+
+EN: She is talking on the phone.
+UZ: U telefonda gaplashyapti.
+
+EN: We are waiting for the bus.
+UZ: Biz avtobusni kutyapmiz.
+
+EN: Where do you work?
+UZ: Siz qayerda ishlaysiz?
+
+EN: When does the lesson start?
+UZ: Dars qachon boshlanadi?
+
+EN: Why are you late?
+UZ: Nega kechikdingiz?
+
+EN: Who is that man?
+UZ: Anavi erkak kim?
+
+EN: Which bag is yours?
+UZ: Qaysi sumka sizniki?
+
+EN: How do you go to work?
+UZ: Ishga qanday borasiz?
+
+EN: What time is the train?
+UZ: Poyezd soat nechada?
+
+EN: Is this seat free?
+UZ: Bu joy bo‘shmi?
+
+EN: Can you help me, please?
+UZ: Iltimos, menga yordam bera olasizmi?
+
+EN: Of course, with pleasure.
+UZ: Albatta, mamnuniyat bilan.
+
+EN: I am sorry, I am late.
+UZ: Kechirasiz, kechikdim.
+
+EN: It doesn't matter.
+UZ: Hechqisi yo‘q.
+
+EN: Have a nice day!
+UZ: Kuningiz yaxshi o‘tsin!
+
+EN: Happy birthday!
+UZ: Tug‘ilgan kuningiz bilan!
+
+EN: Congratulations!
+UZ: Tabriklayman!
+
+EN: Good luck on your exam!
+UZ: Imtihoningizda omad!
+
+EN: The phone is on the sofa.
+UZ: Telefon divanda.
+
+EN: My bag is under the chair.
+UZ: Sumkam stul tagida.
+
+EN: The cat is sleeping near the fire.
+UZ: Mushuk o‘choq yonida uxlayapti.
+
+EN: There are many books in my room.
+UZ: Xonamda ko‘p kitoblar bor.
+
+EN: There is a mosque in the centre of the town.
+UZ: Shahar markazida masjid bor.
+
+EN: The river is wide and deep.
+UZ: Daryo keng va chuqur.
+
+EN: These mountains are very high.
+UZ: Bu tog‘lar juda baland.
+
+EN: My brother is taller than me.
+UZ: Akam mendan baland.
+
+EN: This is the best restaurant in our city.
+UZ: Bu shahrimizdagi eng yaxshi restoran.
+
+EN: English is easier than Chinese.
+UZ: Ingliz tili xitoy tilidan osonroq.
+
+EN: This test was more difficult.
+UZ: Bu test qiyinroq edi.
+
+EN: I can swim.
+UZ: Men suza olaman.
+
+EN: She can't drive a car.
+UZ: U mashina hayday olmaydi.
+
+EN: You must wear a seat belt.
+UZ: Siz xavfsizlik kamarini taqishingiz shart.
+
+EN: You shouldn't stay up late.
+UZ: Siz kech yotmasligingiz kerak.
+
+EN: We have to leave now.
+UZ: Biz hozir ketishimiz kerak.
+
+EN: May I come in?
+UZ: Kirsam bo‘ladimi?
+
+EN: I like this song.
+UZ: Menga bu qo‘shiq yoqadi.
+
+EN: My sister loves flowers.
+UZ: Singlim gullarni yaxshi ko‘radi.
+
+EN: He doesn't like coffee.
+UZ: U qahvani yoqtirmaydi.
+
+EN: I prefer tea to coffee.
+UZ: Men qahvadan ko‘ra choyni afzal ko‘raman.
+
+EN: We need more time.
+UZ: Bizga ko‘proq vaqt kerak.
+
+EN: I don't have any money.
+UZ: Menda umuman pul yo‘q.
+
+EN: Do you have any questions?
+UZ: Savollaringiz bormi?
+
+EN: I have a question.
+UZ: Mening savolim bor.
+
+EN: The answer is correct.
+UZ: Javob to‘g‘ri.
+
+EN: Your answer is wrong.
+UZ: Javobingiz noto‘g‘ri.
+
+EN: Try again.
+UZ: Yana urinib ko‘ring.
+
+EN: Well done!
+UZ: Barakalla!
+
+EN: I forgot my homework at home.
+UZ: Uy vazifamni uyda unutib qoldirdim.
+
+EN: Remember to bring your passport.
+UZ: Pasportingizni olib kelishni unutmang.
+
+EN: The internet is very slow today.
+UZ: Bugun internet juda sekin.
+
+EN: Send me a message.
+UZ: Menga xabar yuboring.
+
+EN: My phone battery is low.
+UZ: Telefonimning batareyasi kam qoldi.
+
+EN: I am reading an English book.
+UZ: Men inglizcha kitob o‘qiyapman.
+
+EN: We live on the fifth floor.
+UZ: Biz beshinchi qavatda yashaymiz.
+
+EN: The lift is not working.
+UZ: Lift ishlamayapti.
+
+EN: Our neighbours are very friendly.
+UZ: Qo‘shnilarimiz juda samimiy.
+
+EN: The children are playing in the yard.
+UZ: Bolalar hovlida o‘ynayapti.
+
+EN: I walk to work every day.
+UZ: Men har kuni ishga piyoda boraman.
+
+EN: He runs in the park in the morning.
+UZ: U ertalab parkda yuguradi.
+
+EN: We had a great time.
+UZ: Biz ajoyib vaqt o‘tkazdik.
+
+EN: The museum is open from ten to six.
+UZ: Muzey soat o‘ndan oltigacha ochiq.
+
+EN: Please wait here.
+UZ: Iltimos, shu yerda kuting.
+
+EN: I will be back in five minutes.
+UZ: Besh daqiqada qaytaman.
+
+EN: Let's meet at the metro station.
+UZ: Metro bekatida uchrashamiz.
+
+EN: My birthday is in March.
+UZ: Mening tug‘ilgan kunim martda.
+
+EN: Today is Wednesday.
+UZ: Bugun chorshanba.
+
+EN: It is half past eight.
+UZ: Soat sakkiz yarim.
+
+EN: The lesson lasts forty-five minutes.
+UZ: Dars qirq besh daqiqa davom etadi.
+
+EN: I have been learning English for two years.
+UZ: Men ikki yildan beri ingliz tilini o‘rganyapman.
+
+EN: This is my first time in Tashkent.
+UZ: Men Toshkentda birinchi marta bo‘lyapman.
+
+EN: Everyone was very kind to me.
+UZ: Hamma menga juda mehribon edi.
+
+EN: I miss my family.
+UZ: Oilamni sog‘indim.
+
+EN: Call me when you arrive.
+UZ: Yetib borganingizda menga qo‘ng‘iroq qiling.
+
+EN: Don't forget to drink water.
+UZ: Suv ichishni unutmang.
+
+EN: The shop is behind the bank.
+UZ: Do‘kon bankning orqasida.
+
+EN: I usually take the bus to school.
+UZ: Men odatda maktabga avtobusda boraman.
+
+EN: Our English lessons are very useful.
+UZ: Ingliz tili darslarimiz juda foydali.
+
+EN: She always helps her friends.
+UZ: U doim do‘stlariga yordam beradi.
+
+EN: The water in the lake is clean.
+UZ: Ko‘ldagi suv toza.
+
+EN: I can't find my glasses.
+UZ: Ko‘zoynagimni topa olmayapman.
+
+EN: The baby is crying.
+UZ: Chaqaloq yig‘layapti.
+
+EN: Wash the dishes, please.
+UZ: Iltimos, idishlarni yuving.
+
+EN: We planted flowers in the garden.
+UZ: Biz bog‘ga gullar ekdik.
+
+EN: The bus is full.
+UZ: Avtobus to‘la.
+
+EN: He is a very good friend.
+UZ: U juda yaxshi do‘st.
+
+EN: I am sure you will pass.
+UZ: Ishonchim komilki, siz o‘tasiz.

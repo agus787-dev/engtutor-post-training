@@ -312,3 +312,32 @@ Same question to all three: "Xatoni tuzat: She go to school every day."
 - **Base:** a Chinese multiple-choice test question.
 - **SFT + LoRA:** "To‘g‘risi: She goes to school every day. 'She' bilan Present Simple'da fe’l o‘zgaradi: go → goes."
 - **SFT + QLoRA:** "To‘g‘risi: She goes to school every day. 'She' bilan Present Simple'da fe’l o‘zgaradi."
+
+## Step 10. SFT v3: better data (prepared while v2 was training)
+One change compared with v2: the **data**. The base model is chosen after the v2 results.
+Details: `sft_v3/README.md`.
+
+- **10a.** `sft_v3/new_samples.txt`: 100 grammar Q&A (~30 topics, each asked several ways),
+  39 "Bilmayman" (always starting with "Bilmayman.", to keep them apart from refusals),
+  50 example-sentence answers. `sft_v3/translate_pairs.txt`: 230 simple sentence pairs.
+- **10b.** `sft_v3/vocab_v3.tsv`: 648 words in 27 topics (v1: 342 / 19). New topics: fruits, colors,
+  weekdays, jobs, family, home, things, countries.
+- **10c.** `sft_v3/build_v3.py` → `sft_v3/data/train.jsonl` (1,719) + `val.jsonl` (90). Reuses the
+  v1 functions (v1 data rebuilt byte-identical). "Fix" capped at 200. New: code builds the same
+  question in two contexts — "Hozir imtihondaman, …" (refuse) and "Ertaga imtihonim bor, …"
+  (answer normally).
+- `sft/train_sft.py --data sft_v3/data` chooses the data folder (default `sft`, so v1/v2 commands
+  are unchanged).
+
+| Task | v1 | v3 | Task | v1 | v3 |
+|---|---|---|---|---|---|
+| translation | 285 | 514 | cheating | 20 | 80 |
+| word | 289 | 489 | idk | 25 | 64 |
+| fix | 311 | 200 | exam_prep | 15 | 45 |
+| list | 124 | 163 | harmful | 20 | 20 |
+| grammar | 44 | 144 | chat | 10 | 10 |
+| example | 30 | 80 | **total** | **1,173** | **1,809** |
+
+**Test leaks:** nine hidden leaks in the first draft (an eval word together with its Uzbek meaning,
+e.g. "teacher — o‘qituvchi") were found and removed; a script checks every new example.
+**Lesson:** a test leak is not only a copied question.
