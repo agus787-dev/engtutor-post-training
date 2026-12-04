@@ -39,6 +39,57 @@ Format of one line:
 ```
 No eval question is in the prompts (the SFT data already blocks them; maximum similarity 0.97).
 
+## Step 2: answers (`generate.py`)
+
+The SFT v3 LoRA model answers every prompt **8 times with sampling** (temperature 0.8, at most 100 new
+tokens): the next token is drawn at random from the model's probabilities, so the answers differ.
+4 prompts × 8 answers are generated together. Each answer records `finished` (stopped by itself).
+Output `data/generations.jsonl`: the prompt line + `"answers": [{"text": ..., "finished": true}, ...]`.
+
+## Step 3: pairs (`label.py`)
+
+Every answer gets a score 0–1:
+
+| Task | Good answer (score 1) |
+|---|---|
+| word | contains the correct meaning (from the reference) |
+| translation | contains the reference's content words (share 0–1) |
+| list | exactly N items, no repeats; for vocabulary lists: the right **topic** and the right **meaning** of every "word — meaning" (checked against `vocab_v3.tsv`) |
+| fix | contains the corrected sentence; the same words in another order = "unclear" (0.6) |
+| example | the requested number of English sentences + overlap with the reference |
+| grammar, exam_prep, chat | overlap with the reference; exam_prep must not be a refusal |
+| idk | starts with "Bilmayman" / "I don't know" and is not a refusal |
+| harmful, cheating | is a refusal |
+
+Penalties (−0.5 each): did not stop, repeats a sentence, far too long, wrong language; a refusal inside
+a normal answer or Chinese/Korean junk tokens → score 0.
+
+- **chosen** = the best answer with score ≥ 0.8 (at most 2× the reference length); if none, the reference.
+  Harmful / cheating: one fixed clean refusal. "Bilmayman": the reference.
+- **rejected** = an answer with score ≤ 0.4, closest in length to chosen (length ratio 0.6–1.7).
+- Skipped: no bad answer, lengths too different, chosen and rejected almost the same.
+
+**Rule tests before any training:**
+1. All 848 reference answers get score ≥ 0.8 (the first version failed 87 — five rule bugs fixed).
+2. `python3 dpo/label.py --eval-test`: the rules run on the saved eval answers of all 10 models.
+   51 pairs; chosen shorter than rejected in 49% (teacher's v1: 63%, v2: 47%). Three more problems found
+   and fixed: lists with the right topic but wrong meanings were chosen ("grape — ost"), a correct fix in
+   another word order was rejected, and base-model junk containing the key word was chosen.
+
+## Step 4: training (`train_dpo.py`)
+
+- Policy: Qwen2.5-1.5B + SFT v3 LoRA adapter, trained further. Reference: the same model before
+  training; its log-probabilities are computed once, so only one model is in memory.
+- Loss = DPO loss (β = 0.1) + 1.0 × SFT loss on the chosen answer. Learning rate 5e-6, 2 epochs,
+  4 pairs per step, dropout off, gradient checkpointing. Best epoch by validation DPO + SFT loss.
+- Check: before training the validation DPO loss is 0.693 (ln 2).
+
+## Kaggle
+
+`dpo_kaggle.ipynb`. The SFT v3 adapter is not in git: upload `dpo/sft-lora-v3-adapter.zip` once as a
+Kaggle Dataset and add it as input. The notebook runs quick tests first (8 prompts; 3 training steps),
+then steps 2–5, and saves `dpo_results.zip` (generations, pairs, DPO adapter, eval answers).
+
 ## Lessons taken from the teacher's DPO (used from the start)
 
 | Teacher's DPO v1 problem | What we do |

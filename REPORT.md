@@ -387,3 +387,21 @@ The best SFT model is not needed for this step (prompts come from data, not from
 - **Lesson:** bigger model → biggest jump (v1 → v2: 34 → 44); better data → better behaviour
   (v2 → v3: 44 → 46, cleaner answers). Same pattern as the teacher.
 - **Best SFT model: SFT v3 LoRA (46/70)** → starting model for DPO.
+
+### Step 11b. Answers, pairs and training scripts
+- **`dpo/generate.py` (step 2):** the SFT v3 model answers every prompt 8 times with **sampling**
+  (temperature 0.8) → different answers, some good, some bad.
+- **`dpo/label.py` (step 3):** a score 0–1 per answer with a rule for each task (correct meaning, list
+  count + topic + meanings, corrected sentence, "Bilmayman", refusal…), minus penalties (did not stop,
+  repeats, too long, wrong language). Chosen = best answer (or the reference); rejected = a bad answer of
+  similar length; harmful / cheating use one fixed clean refusal.
+- **Testing the rules before training:** all 848 references must score ≥ 0.8 (first version: 87 failed →
+  5 rule bugs fixed); on the saved eval answers of all 10 models the rules built 51 sensible pairs, with
+  chosen shorter than rejected in 49% (no length bias; teacher's v2: 47%). Three more rule problems were
+  found by reading the pairs and fixed (e.g. a list with the right topic but wrong meanings was chosen).
+- **`dpo/train_dpo.py` (step 4):** DPO loss (β 0.1) + SFT loss on chosen, lr 5e-6, 2 epochs; reference
+  log-probs computed once; validation DPO loss must start at 0.693.
+- **Notebook `dpo/dpo_kaggle.ipynb`:** quick tests first, then steps 2–5 on a Kaggle GPU. The SFT v3
+  adapter is uploaded once as a Kaggle Dataset (adapters are not in git).
+- **Lesson:** the rules decide what the model learns, so they are tested on real answers before training.
+  Testing on the 8 GB Mac was not possible (memory full), so quick tests run on Kaggle first.
