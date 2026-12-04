@@ -356,3 +356,16 @@ Notebook `sft_v2/sft_v2_kaggle.ipynb` on Kaggle. Details and full table: `sft_v2
 - **Still weak:** word meanings ("'Window' — tish").
 - **Decision:** SFT v3 uses **Qwen2.5-1.5B**. Lesson (same as the teacher): a bigger base model
   gives the biggest jump; behaviour problems (cheating) need data, not size.
+
+## Step 11. DPO: learning from preferences
+**Idea.** SFT shows one good answer per question. DPO shows **two answers to the same question** — a
+better one (*chosen*) and a worse one (*rejected*) — and trains the model to prefer the chosen one.
+No reward model is needed; a frozen copy of the SFT model (the *reference*) keeps the model close to
+SFT. DPO fixes **behaviour**, not knowledge. Same 5 steps as the teacher's `dpo/` folder: prompts →
+answers → pairs → training → evaluation. Details: `dpo/README.md`.
+
+### Step 11a. Prompts (`dpo/build_prompts.py` → `dpo/data/prompts.jsonl`)
+848 questions from the SFT v3 training data, each with its reference answer. All behaviour examples
+are kept (cheating 76, "Bilmayman" 61, exam preparation 43, harmful 19, chat 9); knowledge tasks are
+sampled (word 150, translation 150, list 100, grammar 100, fix 80, example 60). No eval questions.
+The best SFT model is not needed for this step (prompts come from data, not from a model).
