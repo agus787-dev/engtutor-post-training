@@ -16,6 +16,9 @@ MODELS = [
     ("sft-qlora-imend", "QLoRA v1 (im_end bug)"),
     ("sft-lora", "SFT LoRA"),
     ("sft-qlora", "SFT QLoRA"),
+    ("base-1.5b", "Base 1.5B"),
+    ("sft-lora-1.5b", "SFT LoRA 1.5B"),
+    ("sft-qlora-1.5b", "SFT QLoRA 1.5B"),
 ]
 TASKS = [("word", "Word meaning"), ("grammar", "Grammar"), ("translation", "Translation"),
          ("example", "Example sentences"), ("list", "Word lists"), ("fix", "Fix a mistake"),

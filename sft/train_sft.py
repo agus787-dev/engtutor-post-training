@@ -8,6 +8,7 @@ Both methods use the same settings, so the results can be compared fairly.
 Run:  python3 sft/train_sft.py --method lora
       python3 sft/train_sft.py --method qlora
       python3 sft/train_sft.py --method lora --max-steps 3     (quick test: memory and speed, nothing is saved)
+      python3 sft/train_sft.py --method lora --base Qwen2.5-1.5B --out sft-lora-1.5b --grad-ckpt   (SFT v2)
 Out:  chat_ui/adapters/sft-<method>/                       adapter of the best epoch (lowest validation loss)
       chat_ui/adapters/sft-<method>/training_log.json      loss of every step, validation loss of every epoch
 """
@@ -38,6 +39,8 @@ def parse_args():
     p.add_argument("--dropout", type=float, default=0.05)
     p.add_argument("--max-len", type=int, default=256)
     p.add_argument("--max-steps", type=int, help="stop after this many steps (quick test, nothing is saved)")
+    p.add_argument("--grad-ckpt", action="store_true",
+                   help="gradient checkpointing: less GPU memory, a bit slower (for bigger models, e.g. 1.5B)")
     p.add_argument("--seed", type=int, default=42)
     return p.parse_args()
 
@@ -97,12 +100,15 @@ def load_model(args, device):
                                  bnb_4bit_compute_dtype=torch.float16)
         model = AutoModelForCausalLM.from_pretrained(ROOT / args.base, quantization_config=bnb,
                                                      device_map={"": 0})   # one GPU
-        model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=False)
+        model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=args.grad_ckpt)
         n4 = sum(1 for m in model.modules() if m.__class__.__name__ == "Linear4bit")
         print(f"QLoRA: {n4} layers in 4-bit")
     else:
         model = AutoModelForCausalLM.from_pretrained(ROOT / args.base, dtype=torch.float32).to(device)
-        print("LoRA: base model in float32")
+        if args.grad_ckpt:
+            model.gradient_checkpointing_enable()
+            model.enable_input_require_grads()   # needed when the base is frozen and only LoRA is trained
+        print("LoRA: base model in float32" + (" | gradient checkpointing on" if args.grad_ckpt else ""))
     return model
 
 
