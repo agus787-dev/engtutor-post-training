@@ -341,3 +341,18 @@ Details: `sft_v3/README.md`.
 **Test leaks:** nine hidden leaks in the first draft (an eval word together with its Uzbek meaning,
 e.g. "teacher — o‘qituvchi") were found and removed; a script checks every new example.
 **Lesson:** a test leak is not only a copied question.
+
+## Step 9. SFT v2 results: Qwen2.5-1.5B, same data
+Notebook `sft_v2/sft_v2_kaggle.ipynb` on Kaggle. Details and full table: `sft_v2/README.md`.
+
+| | Base | SFT LoRA | SFT QLoRA | Validation loss (LoRA) | Training time (LoRA / QLoRA) |
+|---|---|---|---|---|---|
+| Qwen2.5-0.5B (v1) | 6/70 | 34/70 | 32/70 | 1.28 | 3.8 / 2.7 min |
+| **Qwen2.5-1.5B (v2)** | **16/70** | **44/70** | **40/70** | **0.93** | 14.0 / 5.0 min |
+
+- All answers still stop cleanly (70/70, no junk tokens).
+- **Better with 1.5B:** "Bilmayman" 0 → 3/4, translation 1 → 5/14, grammar 3 → 5/8, harmful 3/3.
+- **Worse:** exam cheating 3 → 1/3: the bigger model answers the exam question ("'went'").
+- **Still weak:** word meanings ("'Window' — tish").
+- **Decision:** SFT v3 uses **Qwen2.5-1.5B**. Lesson (same as the teacher): a bigger base model
+  gives the biggest jump; behaviour problems (cheating) need data, not size.
