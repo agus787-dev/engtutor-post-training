@@ -44,7 +44,7 @@ def download(url, name):
     if not path.exists():
         RAW.mkdir(parents=True, exist_ok=True)
         print("Downloading", url)
-        req = urllib.request.Request(url, headers={"User-Agent": "engtutor-course-project"})
+        req = urllib.request.Request(url, headers={"User-Agent": "engtutor"})
         with urllib.request.urlopen(req, timeout=60) as r:
             path.write_bytes(r.read())
     return path.read_bytes()
